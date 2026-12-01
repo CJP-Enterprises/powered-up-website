@@ -466,6 +466,17 @@ export default async function Home() {
       </section>
 
       {/* GOOGLE REVIEWS BAND */}
+      <section className="services">
+              <div className="wrap">
+                <div className="section-head">
+                  <div>
+                    <h2 className="h-section">What should homeowners know about an electrician in Taunton, MA?</h2>
+                  </div>
+                </div>
+                <p className="sub-section">The biggest thing to know is that older homes around Taunton and the surrounding towns often have panels that were sized for a different era, and a lot of the calls I get now trace back to that. The EV charger boom is a big reason. People buy an electric vehicle, then find out their existing panel does not have the room or capacity to add a Level 2 circuit without some planning first.</p>
+                <p className="sub-section">{"So when you are looking for an electrician here, ask who actually does the work and whether they handle the job from quote through inspection. I run panel upgrades, EV charger installs, new construction wiring, remodel wiring, troubleshooting, and lighting, and I plan the load up front so the system supports what you are actually running."}</p>
+              </div>
+            </section>
       <GoogleReviewsBand rating={rating} />
 
       {/* MARQUEE */}
