@@ -3,6 +3,14 @@
 @import "../lib/cjp-visual/motion/cjp-motion.css";
 @import "../lib/cjp-visual/skins/electrical.css";
 /* cjp-visual:end */
+
+/* Size-adjusted fallbacks next/font/google generated, copied verbatim now that the fonts are
+   self-hosted with next/font/local (vercel/next.js#99114). */
+@font-face { font-family: "Brygada_1918 Fallback"; src: local("Times New Roman"); ascent-override: 80.03%; descent-override: 21.75%; line-gap-override: 0.00%; size-adjust: 114.95%; }
+@font-face { font-family: "JetBrains Mono Fallback"; src: local("Arial"); ascent-override: 75.79%; descent-override: 22.29%; line-gap-override: 0.00%; size-adjust: 134.59%; }
+@font-face { font-family: "Manrope Fallback"; src: local("Arial"); ascent-override: 103.31%; descent-override: 29.07%; line-gap-override: 0.00%; size-adjust: 103.19%; }
+@font-face { font-family: "Rubik Fallback"; src: local("Arial"); ascent-override: 89.06%; descent-override: 23.81%; line-gap-override: 0.00%; size-adjust: 104.98%; }
+
 @plugin "@tailwindcss/typography";
 
 /* ===== BRAND DESIGN TOKENS (exposed to Tailwind utilities) ===== */
