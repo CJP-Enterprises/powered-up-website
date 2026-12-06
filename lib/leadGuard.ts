@@ -503,9 +503,16 @@ export async function inspectAndLogLead(
     ...(fields.extra ?? {}),
   };
 
+  // No submission content in the runtime log (privacy, 2026-12-06): the filter, the page and which
+  // fields were filled only. The full submission still goes to the quarantine mailbox.
   console.warn(
-    `leadGuard: REJECTED (${reason}) — no email sent. Submission:`,
-    JSON.stringify(details)
+    `leadGuard: REJECTED (${reason}) — no email sent.`,
+    JSON.stringify({
+      page: details.page,
+      email: Boolean(fields.email),
+      phone: Boolean(fields.phone),
+      messageLength: typeof fields.message === "string" ? fields.message.length : 0,
+    })
   );
   await quarantine(reason, details);
   return reason;
