@@ -33,8 +33,10 @@ export function trackEvent(
  * renaming one silently detaches it from its key-event/conversion config.
  */
 export const GA_EVENT = {
-  /** A lead form was submitted and accepted by the server. */
-  generateLead: "generate_lead",
+  /** Browser copy of a lead. Renamed 2026-12-06: the SERVER sends the counted
+   * generate_lead (lib/ga4Server.ts, Measurement Protocol); this cross-check
+   * must never be marked a key event. */
+  generateLead: "generate_lead_client",
   /** Any `tel:` link clicked, anywhere on the site. */
   clickToCall: "click_to_call",
   /** Any `sms:` link clicked. */
@@ -48,8 +50,8 @@ export const GA_EVENT = {
 export type LeadMethod = "phone_call" | "text_message" | "form" | "email";
 
 /**
- * Fires GA4's recommended `generate_lead` event — the ONLY event name that
- * populates GA4's Lead acquisition report. `method` is what splits that report
+ * Fires `generate_lead_client`, the browser's copy of a lead. The counted
+ * `generate_lead` (GA4's Lead acquisition report) comes from the server. `method` is what splits that report
  * by channel, so it must always be present.
  */
 export function trackLead(

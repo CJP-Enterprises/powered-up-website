@@ -4,6 +4,8 @@ import { notifySignalDetailed } from "@/lib/signal";
 import { tokenForCrmAnswer } from "@/lib/heardAbout";
 import { attributionLine, attributionLineHtml, sanitizeAttribution, type Attribution } from "@/lib/attribution";
 import { checkTestLead, TEST_SUBJECT_PREFIX } from "@/lib/testLead";
+import { sendServerLead } from "@/lib/ga4Server";
+import { SITE_URL } from "@/lib/site-url";
 
 // Run on the Node.js runtime (Resend SDK + in-memory rate limiting).
 export const runtime = "nodejs";
@@ -230,7 +232,25 @@ export async function POST(req: Request) {
     // "How did you hear about us?" (SEO wave 5): only a lead THIS request created
     // is sealed into a 2-hour token (lib/heardAbout.ts). Never the id itself.
     const ha = tokenForCrmAnswer(crm);
-    if (test.isTest) return Response.json({ ok: true, test: true, ...(ha ? { ha } : {}) });
+
+    // GA4 generate_lead from the SERVER (lib/ga4Server.ts): the one counted
+    // source, immune to iOS/ad-blockers. Only here, after Micah was emailed;
+    // honeypot/guard-blocked submissions returned earlier. A CRM duplicate is
+    // not counted twice. A test lead sends cjp_test_lead (DebugView) and
+    // validates the real payload.
+    const ga4 =
+      crm?.duplicate === true
+        ? null
+        : await sendServerLead({
+            cookieHeader: req.headers.get("cookie"),
+            method: "form",
+            formName: "qualify",
+            leadId: crm?.lead_id ?? null,
+            isTest: test.isTest,
+            pageLocation: `${SITE_URL}/contact`,
+          });
+
+    if (test.isTest) return Response.json({ ok: true, test: true, ga4, ...(ha ? { ha } : {}) });
     // lead:true is the only flag that lets the form fire generate_lead.
     return Response.json({ ok: true, lead: true, ...(ha ? { ha } : {}) });
   } catch (err) {
