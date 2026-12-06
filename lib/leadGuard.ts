@@ -1,5 +1,5 @@
 /* ============================================================
-   CJP lead guard — layered spam filtering for client lead forms.  v1.9.0
+   CJP lead guard — layered spam filtering for client lead forms.  v1.9.1
 
    SOURCE OF TRUTH: ~/.claude/skills/new-client-build/assets/lead-guard/
    Copied verbatim into each client repo as lib/leadGuard.ts.
@@ -44,7 +44,7 @@
 
 import { messageIsEmpty, messageIsTooShort, messageWords } from "./messageRules";
 
-export const LEAD_GUARD_VERSION = "1.9.0";
+export const LEAD_GUARD_VERSION = "1.9.1";
 
 /* ------------------------------------------------------------------
    BANNED-PHRASE LIST  —  edit upstream, then re-copy to every client.
@@ -191,12 +191,13 @@ const BANNED_PHRASES: string[] = [
   "site is yours to keep",
   "we'd host it",
   // --- AI receptionist / answering-service pitch (v1.9.0) ---
-  // The most common vendor pitch through client forms by December 2026: R&D
-  // Plumbing (11/30 "a 24/7 receptionist specifically for your business ...
-  // We've already built a working demo"; 12/5 "We set up AI receptionists ...
-  // Reply with 'demo'"), Mass Roofing, Quantum Power Quality, JM Home and
-  // AutoGloss got near-identical copies, often posted 5-12 seconds after the
-  // page loaded. A homeowner asking for a quote never names the product, so
+  // The most common vendor pitch through client forms by December 2026
+  // ("a 24/7 receptionist specifically for your business ... We've already
+  // built a working demo"; "We set up AI receptionists ... Reply with 'demo'").
+  // At least five client sites got near-identical copies, often posted 5-12
+  // seconds after the page loaded. v1.9.1 only removed client names from these
+  // comments (the guard must not carry one client's identity into another's
+  // repo); the rules are unchanged from v1.9.0. A homeowner asking for a quote never names the product, so
   // the product names are listed, plus the demo/follow-up framing.
   "ai receptionist",
   "ai receptionists",
@@ -213,12 +214,12 @@ const BANNED_PHRASES: string[] = [
   "sent a note through your website",
   "rather not hear from me",
   // --- Other vendor-pitch templates seen in Signal (v1.9.0) ---
-  // "I made something for <business> and wanted you to see it first" (Repairs
-  // On The Run 11/7); "not sure who reads these ... so I built a website for
-  // your business" (Repairs On The Run, A2Z, JM Home); a reworded family-office
+  // "I made something for <business> and wanted you to see it first"; "not
+  // sure who reads these ... so I built a website for your business" (three
+  // client sites, Nov 2026); a reworded family-office
   // pitch ("My partners and I are interested in backing contractors", "My
   // family office is looking for one painter to partner with"); and the paid-ads
-  // agency opener "Advertising inquiry (not a project)" (R&D 11/2).
+  // agency opener "Advertising inquiry (not a project)".
   "i made something for",
   "not sure who reads these",
   "not sure who this reaches",
