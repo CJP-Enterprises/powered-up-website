@@ -1,5 +1,5 @@
 /* ============================================================
-   CJP lead guard — layered spam filtering for client lead forms.  v1.0.0
+   CJP lead guard — layered spam filtering for client lead forms.  v1.9.0
 
    SOURCE OF TRUTH: ~/.claude/skills/new-client-build/assets/lead-guard/
    Copied verbatim into each client repo as lib/leadGuard.ts.
@@ -44,7 +44,7 @@
 
 import { messageIsEmpty, messageIsTooShort, messageWords } from "./messageRules";
 
-export const LEAD_GUARD_VERSION = "1.1.0";
+export const LEAD_GUARD_VERSION = "1.9.0";
 
 /* ------------------------------------------------------------------
    BANNED-PHRASE LIST  —  edit upstream, then re-copy to every client.
@@ -125,6 +125,108 @@ const BANNED_PHRASES: string[] = [
   "forex",
   "binary options",
   "investment opportunity",
+  // --- "Project collaboration" phishing (v1.4.0) ---
+  // A template that reached Benrishi Electrical on 2026-09-28 and got a reply:
+  // "seeking an Electrical contractor for a renovation project with obtained
+  // planning permission and prepared with the necessary building control
+  // diagrams ... If interested in collaborating on this project ... Please
+  // respond via email". The follow-up is a PDF whose link asks you to "login
+  // with your email" to view it — a credential harvest. The trade noun is
+  // swapped per target, so the wording that survives across variants is what
+  // is listed. "Planning permission" and "building control" are UK regulatory
+  // terms no US homeowner uses; a US customer says permit and inspection.
+  "planning permission",
+  "building control",
+  "collaborating on this project",
+  "collaborate on this project",
+  "respond via email",
+  "login with your email",
+  "log in with your email",
+  // --- Drafting / rendering vendor pitch (v1.5.0) ---
+  // Reached Mission Decks on 2026-10-19, submitted four times in 25 seconds:
+  // "I noticed you handle a lot of projects. We can help with plan drafting
+  // and 3D renderings ... We provide complete permit-ready plans from the
+  // ground up and can share past work and client references." A homeowner may
+  // well ask for a rendering or permit-ready plans, so only the vendor's side
+  // of that sentence is listed, never the service nouns on their own.
+  "plan drafting",
+  "drafting services",
+  "i noticed you handle",
+  "we can help with plan",
+  "share past work",
+  "client references",
+  // --- Formal "procurement inquiry" scam (v1.6.0) ---
+  // Reached My Capstone Box on 2026-11-23 from a look-alike engineering-firm
+  // domain (burohappolds.com): "I am writing to express my interest in your
+  // company's modular building structures ... I would appreciate more
+  // information about the types of modular buildings your company designs,
+  // manufactures, and supplies ... I look forward to receiving your response."
+  // The product list is swapped per target; the cover-letter framing is not.
+  // A homeowner or GC asks for a quote, they do not write a letter of interest
+  // in "your company".
+  "express my interest in your company",
+  "my interest in your company",
+  "look forward to receiving your response",
+  "your company designs, manufactures",
+  // --- "Family office" investor pitch (v1.7.0) ---
+  // Reached My Capstone Box twice from the same phone under different names
+  // (Patricia James 2026-11-30, Dave Adams 2026-12-02), each time from a
+  // throwaway team.<word>.co address: "Hey, do you guys still do office space
+  // leasing? My family office is interested in backing office space rental
+  // agencies and thinks this could be a very interesting conversation. Who's
+  // the right person to talk to about it?" It is a loan-broker funnel; the
+  // service noun is swapped per target. No customer asking for a quote says
+  // "family office" or offers to back the business.
+  "my family office",
+  "family office is interested",
+  "interested in backing",
+  "a very interesting conversation",
+  // --- "I already built your new website" pitch (v1.7.0) ---
+  // Reached My Capstone Box 2026-12-03: "I built a new website for your
+  // business. we'd host it and take care of all the design work from month to
+  // month ... if it's not for you after 30 days, the site is yours to keep".
+  // It dodges "web design" by saying "design work".
+  "built a new website",
+  "new website for your business",
+  "site is yours to keep",
+  "we'd host it",
+  // --- AI receptionist / answering-service pitch (v1.9.0) ---
+  // The most common vendor pitch through client forms by December 2026: R&D
+  // Plumbing (11/30 "a 24/7 receptionist specifically for your business ...
+  // We've already built a working demo"; 12/5 "We set up AI receptionists ...
+  // Reply with 'demo'"), Mass Roofing, Quantum Power Quality, JM Home and
+  // AutoGloss got near-identical copies, often posted 5-12 seconds after the
+  // page loaded. A homeowner asking for a quote never names the product, so
+  // the product names are listed, plus the demo/follow-up framing.
+  "ai receptionist",
+  "ai receptionists",
+  "24/7 receptionist",
+  "virtual receptionist",
+  "ai answering service",
+  "ai answering",
+  "ai voice agent",
+  "ai phone agent",
+  "ai implementation",
+  "working demo",
+  "personalized demo",
+  "free live demo",
+  "sent a note through your website",
+  "rather not hear from me",
+  // --- Other vendor-pitch templates seen in Signal (v1.9.0) ---
+  // "I made something for <business> and wanted you to see it first" (Repairs
+  // On The Run 11/7); "not sure who reads these ... so I built a website for
+  // your business" (Repairs On The Run, A2Z, JM Home); a reworded family-office
+  // pitch ("My partners and I are interested in backing contractors", "My
+  // family office is looking for one painter to partner with"); and the paid-ads
+  // agency opener "Advertising inquiry (not a project)" (R&D 11/2).
+  "i made something for",
+  "not sure who reads these",
+  "not sure who this reaches",
+  "built a website for your",
+  "built a website for you",
+  "built you a website",
+  "family office is looking",
+  "advertising inquiry",
   // --- Pharma / classic spam ---
   "viagra",
   "cialis",
@@ -143,6 +245,7 @@ const BANNED_REGEXES = BANNED_PHRASES.map(
 const MIN_FILL_SECONDS = 3;
 
 export type SpamReason =
+  | "preview-environment"
   | "honeypot"
   | "timing"
   | "gibberish-name"
@@ -165,54 +268,14 @@ function isTooFast(renderedAt: unknown, minSeconds: number): boolean {
   return elapsedMs >= 0 && elapsedMs < minSeconds * 1000;
 }
 
-/* ---- Layer 3: gibberish names -------------------------------------- */
+/* ---- Shared: keyboard-row detection -------------------------------- */
 
-// Conservative keyboard-mash / fake-name detection for ONE name token.
-// Deliberately lenient so real unusual names pass — accented and non-Latin
-// names skip the letter-pattern heuristics entirely.
-function tokenIsGibberishName(token: string): boolean {
-  const t = token.trim();
-  if (!t) return false; // emptiness is handled by required-field validation
-
-  // Sane length ceiling — real name parts do not run this long.
-  if (t.length > 30) return true;
-
-  // Digits never belong in a name.
-  if (/\d/.test(t)) return true;
-
-  // Only letters (incl. accented), hyphens, apostrophes and periods.
-  // Anything else (@, /, #, _, etc.) is a red flag.
-  if (/[^\p{L}'.\-]/u.test(t)) return true;
-
-  // The vowel / consonant-run heuristics only make sense for plain ASCII
-  // letters. If the name uses accented or non-Latin letters, trust it.
-  const lettersOnly = t.replace(/[^A-Za-z]/g, "");
-  if (!lettersOnly) return false;
-  if (!/^[A-Za-z]+$/.test(lettersOnly)) return false; // non-ASCII letters present
-
-  // No vowel at all (y counts) in a 4+ letter token → mash (e.g. "hjkl").
-  if (lettersOnly.length >= 4 && !/[aeiouy]/i.test(lettersOnly)) return true;
-
-  // 5+ consonants in a row (y treated as a vowel that breaks the run) → mash.
-  if (/[bcdfghjklmnpqrstvwxz]{5,}/i.test(lettersOnly)) return true;
-
-  return false;
-}
-
-// Judge a name ONE TOKEN AT A TIME. This matters: many client forms use a
-// single "name" field, and running the consonant-run heuristic across the
-// whole string would splice unrelated letters together over the space and
-// flag real people — "John Schmidt" collapses to "hnSchm", six consonants,
-// and would be rejected. Splitting first makes that impossible.
-export function looksLikeGibberishName(name: string): boolean {
-  const tokens = name.trim().split(/\s+/).filter(Boolean);
-  if (!tokens.length) return false;
-  if (tokens.length > 6) return true; // a name, not a sentence
-  return tokens.some(tokenIsGibberishName);
-}
-
-/* ---- Layer 6: nonsense messages ------------------------------------ */
-
+// Used by BOTH the name layer (3) and the message layer (6). It lived under
+// layer 6 until v1.2.0, which meant the name check could not see it — and
+// "qwerty" as a submitted name passed every heuristic there was: it contains
+// vowels, and its longest consonant run is two. Any row of the keyboard typed
+// straight through got in.
+//
 // Keyboard mash is mostly typed by dragging along a row, so row adjacency is
 // the signal that actually separates "asdf" from a real word. A vowel test is
 // not enough on its own: "asdf" and "qwer" both contain vowels.
@@ -259,6 +322,77 @@ function keyboardRunCoverage(token: string): number {
   return covered.filter(Boolean).length;
 }
 
+// True when MOST of a token is a keyboard row run. The 0.6 ratio is what keeps
+// real words safe: "liberty" and "property" both contain the run "erty", but it
+// covers only 4 of 7 and 4 of 8 characters, under the threshold — and Liberty
+// Township is a real service area for one of these clients.
+function tokenIsKeyboardRun(token: string): boolean {
+  if (token.length < MIN_KEYBOARD_RUN) return false;
+  const covered = keyboardRunCoverage(token);
+  return covered >= MIN_KEYBOARD_RUN && covered / token.length >= 0.6;
+}
+
+/* ---- Layer 3: gibberish names -------------------------------------- */
+
+// Conservative keyboard-mash / fake-name detection for ONE name token.
+// Deliberately lenient so real unusual names pass — accented and non-Latin
+// names skip the letter-pattern heuristics entirely.
+function tokenIsGibberishName(token: string): boolean {
+  const t = token.trim();
+  if (!t) return false; // emptiness is handled by required-field validation
+
+  // Sane length ceiling — real name parts do not run this long.
+  if (t.length > 30) return true;
+
+  // Digits never belong in a name.
+  if (/\d/.test(t)) return true;
+
+  // Only letters (incl. accented), hyphens, apostrophes and periods.
+  // Anything else (@, /, #, _, etc.) is a red flag.
+  if (/[^\p{L}'.\-]/u.test(t)) return true;
+
+  // The vowel / consonant-run heuristics only make sense for plain ASCII
+  // letters. If the name uses accented or non-Latin letters, trust it.
+  const lettersOnly = t.replace(/[^A-Za-z]/g, "");
+  if (!lettersOnly) return false;
+  if (!/^[A-Za-z]+$/.test(lettersOnly)) return false; // non-ASCII letters present
+
+  // No vowel at all (y counts) in a 4+ letter token → mash (e.g. "hjkl").
+  if (lettersOnly.length >= 4 && !/[aeiouy]/i.test(lettersOnly)) return true;
+
+  // 5+ consonants in a row (y treated as a vowel that breaks the run) → mash.
+  if (/[bcdfghjklmnpqrstvwxz]{5,}/i.test(lettersOnly)) return true;
+
+  // A straight run along a keyboard row. ADDED IN v1.2.0, because without it
+  // "qwerty" was a valid name: it has vowels and no long consonant run, so
+  // every other heuristic here waved it through.
+  //
+  // THE TRADE-OFF, stated so nobody has to rediscover it. At four characters a
+  // token can be entirely covered, and a handful of the 4-letter row runs are
+  // real if rare surnames — "Trew" is the one worth knowing about. It is judged
+  // worth it: "asdf" and "qwer" in a name field are overwhelmingly spam, and a
+  // gibberish-name rejection is one of the QUARANTINED_REASONS below, so a
+  // mis-caught real person is mailed to the quarantine mailbox rather than
+  // lost. A false negative here has no such safety net.
+  if (tokenIsKeyboardRun(lettersOnly)) return true;
+
+  return false;
+}
+
+// Judge a name ONE TOKEN AT A TIME. This matters: many client forms use a
+// single "name" field, and running the consonant-run heuristic across the
+// whole string would splice unrelated letters together over the space and
+// flag real people — "John Schmidt" collapses to "hnSchm", six consonants,
+// and would be rejected. Splitting first makes that impossible.
+export function looksLikeGibberishName(name: string): boolean {
+  const tokens = name.trim().split(/\s+/).filter(Boolean);
+  if (!tokens.length) return false;
+  if (tokens.length > 6) return true; // a name, not a sentence
+  return tokens.some(tokenIsGibberishName);
+}
+
+/* ---- Layer 6: nonsense messages ------------------------------------ */
+
 // Does ONE word token look like keyboard mash? Deliberately narrower than the
 // name version above. Digits, punctuation and long tokens are all normal in a
 // project description ("200A", "NEMA 14-50"), so this judges nothing but
@@ -272,8 +406,7 @@ function tokenLooksLikeMash(token: string): boolean {
   if (!/^[A-Za-z]+$/.test(token)) return false; // digits, punctuation, non-ASCII
   if (token.length < 4) return false; // too short to judge ("hvac", "ok", "sub")
 
-  const covered = keyboardRunCoverage(token);
-  if (covered >= MIN_KEYBOARD_RUN && covered / token.length >= 0.6) return true;
+  if (tokenIsKeyboardRun(token)) return true;
 
   if (!/[aeiouy]/i.test(token)) return true; // no vowel at all ("hjkl", "zxcvb")
   if (/[bcdfghjklmnpqrstvwxz]{5,}/i.test(token)) return true; // consonant run
@@ -352,6 +485,28 @@ export interface GuardConfig {
   requireMessage?: boolean;
   /** Override the 3-second floor if a form is unusually short or long. */
   minFillSeconds?: number;
+  /**
+   * Layer 0 opt-out. A Vercel PREVIEW deployment (VERCEL_ENV === "preview")
+   * carries the same Resend key and owner inbox as production, so a form on
+   * any pushed branch could mail the owner or buzz his phone. The guard
+   * refuses those submissions as "preview-environment" before any I/O.
+   * Set this to true -- or the env var LEAD_GUARD_ALLOW_PREVIEW_SENDS=true on
+   * the preview target -- only to test a send from a preview on purpose.
+   * Production and local development are never affected.
+   */
+  allowPreviewSends?: boolean;
+}
+
+/* ---- Layer 0: preview deployments never send ------------------------ */
+
+// True when this code is running in a Vercel preview deployment and nobody
+// has deliberately allowed sends there. Reads the environment at call time
+// (not module load) so a test can set and clear it.
+export function isPreviewSendBlocked(config: GuardConfig = {}): boolean {
+  const env = typeof process !== "undefined" ? process.env : undefined;
+  if (!env || env.VERCEL_ENV !== "preview") return false;
+  if (config.allowPreviewSends === true) return false;
+  return env.LEAD_GUARD_ALLOW_PREVIEW_SENDS !== "true";
 }
 
 /**
@@ -370,6 +525,8 @@ export function inspectLead(
   const extras = Object.values(fields.extra ?? {}).map((v) => (v ?? "").trim());
 
   // 1. HONEYPOT
+  if (isPreviewSendBlocked(config)) return "preview-environment";
+
   if (typeof fields.honeypot === "string" && fields.honeypot.trim()) {
     return "honeypot";
   }
@@ -422,6 +579,24 @@ function quarantineSender(): string | undefined {
     process.env.EMAIL_FROM ||
     undefined
   );
+}
+
+// A random id that ties a log line to its quarantine copy without any personal data.
+function newRef(): string {
+  const c = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
+  return c?.randomUUID ? c.randomUUID().slice(0, 8) : Math.random().toString(36).slice(2, 10);
+}
+
+// What the runtime log may say about a rejected submission: shape, never content.
+function logSummary(fields: LeadFields): Record<string, unknown> {
+  const filled = (v: unknown) => typeof v === "string" && v.trim().length > 0;
+  return {
+    page: fields.page || "(unknown)",
+    name: filled(fields.name) || filled(fields.firstName) || filled(fields.lastName),
+    email: filled(fields.email),
+    phone: filled(fields.phone),
+    messageLength: typeof fields.message === "string" ? fields.message.length : 0,
+  };
 }
 
 // Mails a copy of a filtered submission so it outlives the runtime logs.
@@ -503,11 +678,15 @@ export async function inspectAndLogLead(
     ...(fields.extra ?? {}),
   };
 
+  // v1.8.0: the runtime log carries NO submission content (names, emails, phones and messages
+  // sat in Vercel's logs before). It names the filter, the page, which fields were filled and a
+  // random reference; the full submission goes only to the quarantine mailbox, under the same ref.
+  const ref = newRef();
   console.warn(
-    `leadGuard: REJECTED (${reason}) — no email sent. Submission:`,
-    JSON.stringify(details)
+    `leadGuard: REJECTED (${reason}) — no email sent. ref=${ref}`,
+    JSON.stringify(logSummary(fields))
   );
-  await quarantine(reason, details);
+  await quarantine(reason, { ref, ...details });
   return reason;
 }
 
