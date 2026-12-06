@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Brygada_1918, JetBrains_Mono, Manrope, Rubik } from "next/font/google";
+import localFont from "next/font/local";
 import WebVitals from "@/components/WebVitals";
 import Script from "next/script";
 import "./globals.css";
@@ -11,19 +11,42 @@ import LeadTracking from "@/components/LeadTracking";
 import AttributionScript from "@/components/AttributionScript";
 
 // Headline accent face (own accent family, vault ops/font-registry.md).
-const accent = Brygada_1918({
-  weight: "600",
-  style: "italic",
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-accent",
+// Fonts are self-hosted with next/font/local (exact latin woff2 files Google Fonts serves, same families,
+// weights, styles, display and CSS variables) so builds never fetch fonts.googleapis.com: next/font/google
+// randomly failed builds (vercel/next.js#99114). Google's size-adjusted fallback faces live in the global CSS.
+const accent = localFont({
+  src: [{ path: "./fonts/brygada-1918-600-italic-latin.woff2", weight: "600", style: "italic" }],
+  declarations: [{ prop: "font-family", value: "'Brygada 1918'" }, { prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }],
+  variable: "--font-accent", display: "swap", adjustFontFallback: false, fallback: ["Brygada_1918 Fallback"],
 });
 
 // Self-hosted with size-adjusted fallbacks (next/font): the Google Fonts
 // stylesheet swapped faces ~600 ms after paint and shifted the hero (CLS 0.10).
-const display = Rubik({ weight: "900", subsets: ["latin"], display: "swap", variable: "--font-rubik" });
-const body = Manrope({ weight: ["300", "400", "500", "600", "700", "800"], subsets: ["latin"], display: "swap", variable: "--font-manrope" });
-const mono = JetBrains_Mono({ weight: ["400", "500"], subsets: ["latin"], display: "swap", variable: "--font-jetbrains" });
+const display = localFont({
+  src: [{ path: "./fonts/rubik-900-latin.woff2", weight: "900", style: "normal" }],
+  declarations: [{ prop: "font-family", value: "'Rubik'" }, { prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }],
+  variable: "--font-rubik", display: "swap", adjustFontFallback: false, fallback: ["Rubik Fallback"],
+});
+const body = localFont({
+  src: [
+    { path: "./fonts/manrope-latin.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/manrope-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/manrope-latin.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/manrope-latin.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/manrope-latin.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/manrope-latin.woff2", weight: "800", style: "normal" },
+  ],
+  declarations: [{ prop: "font-family", value: "'Manrope'" }, { prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }],
+  variable: "--font-manrope", display: "swap", adjustFontFallback: false, fallback: ["Manrope Fallback"],
+});
+const mono = localFont({
+  src: [
+    { path: "./fonts/jetbrains-mono-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/jetbrains-mono-latin.woff2", weight: "500", style: "normal" },
+  ],
+  declarations: [{ prop: "font-family", value: "'JetBrains Mono'" }, { prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }],
+  variable: "--font-jetbrains", display: "swap", adjustFontFallback: false, fallback: ["JetBrains Mono Fallback"],
+});
 
 const SITE_URL = "https://www.poweredbymicah.com";
 
