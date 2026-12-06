@@ -1,5 +1,5 @@
 /* ============================================================
-   CJP lead guard — message rules (isomorphic).
+   CJP lead guard — message rules (isomorphic).  v1.2.1
 
    SOURCE OF TRUTH: ~/.claude/skills/new-client-build/assets/lead-guard/
    Copied verbatim into each client repo as lib/messageRules.ts.
@@ -44,8 +44,16 @@ export function messageIsTooShort(message: string): boolean {
   // A message with no Latin letters is likely written in a script that does
   // not use spaces, where a word count built for English does not apply.
   // Judge those by length instead so they are not rejected for being one token.
+  //
+  // It must contain LETTERS of some script, though. Testing only for the
+  // absence of Latin letters let a bare international phone number through:
+  // "+17252262337" is one token and twelve characters, so it cleared the
+  // length floor and skipped this layer entirely. That is the exact payload
+  // of the virtual-assistant spam that reached client inboxes — the bare
+  // 10-digit form ("6508877769") was caught, the "+1" form was not.
   const dense = message.replace(/\s+/g, "");
-  if (!/[A-Za-z]/.test(message) && dense.length >= MIN_MESSAGE_CHARS) return false;
+  const hasLetters = /\p{L}/u.test(message);
+  if (hasLetters && !/[A-Za-z]/.test(message) && dense.length >= MIN_MESSAGE_CHARS) return false;
 
   return true;
 }
