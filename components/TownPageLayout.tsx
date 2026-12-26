@@ -2,7 +2,9 @@ import Link from "next/link";
 import QualifyForm from "@/components/QualifyForm";
 import RatingNote from "@/components/RatingNote";
 import FormAside from "@/components/FormAside";
+import { rimg } from "@/lib/responsive-img";
 import { services } from "@/lib/services";
+import { townDetails } from "@/lib/townDetails";
 
 const SITE_URL = "https://www.poweredbymicah.com";
 
@@ -52,10 +54,13 @@ export default function TownPageLayout({
   heroPhoto,
   bodyParagraphs,
   housingNotes,
-  faqs,
+  faqs: baseFaqs,
   metaDescription,
 }: TownPageLayoutProps) {
   const pageUrl = `${SITE_URL}/${slug}`;
+  // Town photo + sourced local facts; a town without an entry keeps the job-photo hero.
+  const details = townDetails.find((d) => d.slug === slug);
+  const faqs = details ? [...details.faqs, ...baseFaqs] : baseFaqs;
   const [intro, ...rest] = bodyParagraphs;
 
   const jsonLd = {
@@ -87,7 +92,8 @@ export default function TownPageLayout({
         "@id": `${pageUrl}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: townName, item: pageUrl },
+          { "@type": "ListItem", position: 2, name: "Service Areas", item: `${SITE_URL}/service-areas` },
+          { "@type": "ListItem", position: 3, name: townName, item: pageUrl },
         ],
       },
       {
@@ -106,7 +112,19 @@ export default function TownPageLayout({
     <>
       {/* HERO */}
       <section className="hero">
-        <div className="hero-bg" style={{ backgroundImage: `url('${heroPhoto}')` }} />
+        {details ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            {...rimg(details.photo.src, "100vw")}
+            alt={details.photo.alt}
+            className="hero-media hero-town"
+            style={{ objectPosition: details.photo.position }}
+            fetchPriority="high"
+            data-town-hero=""
+          />
+        ) : (
+          <div className="hero-bg" style={{ backgroundImage: `url('${heroPhoto}')` }} />
+        )}
         <div className="hero-scrim" />
         <div className="hero-glow" />
         <div className="hero-content">
@@ -135,6 +153,18 @@ export default function TownPageLayout({
           </div>
         </div>
       </section>
+
+      {details && (
+        <div className="town-credit">
+          <div className="wrap">
+            {details.photo.alt}. Photo:{" "}
+            <a href={details.photo.source} target="_blank" rel="noopener noreferrer">
+              {details.photo.credit}
+            </a>{" "}
+            (resized and cropped)
+          </div>
+        </div>
+      )}
 
       {/* QUALIFICATION FORM */}
       <section id="book" className="qualify">
@@ -165,9 +195,37 @@ export default function TownPageLayout({
               <p key={i}>{p}</p>
             ))}
             {housingNotes && <p className="lp-housing-note">{housingNotes}</p>}
+            <p>
+              See <Link href="/service-areas" className="lp-link">all our service areas</Link>.
+            </p>
           </div>
         </div>
       </section>
+
+      {/* LOCAL FACTS (sources in lib/townDetails.ts) */}
+      {details && (
+        <section className="town-facts">
+          <div className="wrap">
+            <div className="eyebrow">Good to Know</div>
+            <h2 className="h-section">
+              What&apos;s different<br />about <em>{townName}</em>.
+            </h2>
+            <div className="town-facts-grid">
+              {details.facts.map((f) => (
+                <div className="town-fact" key={f.title}>
+                  <h3>{f.title}</h3>
+                  <p>{f.body}</p>
+                  {f.link && (
+                    <a href={f.link.href} target="_blank" rel="noopener noreferrer" className="lp-link">
+                      {f.link.label}
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* SERVICES WE OFFER */}
       <section id="services" className="services">

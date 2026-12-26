@@ -1856,6 +1856,87 @@ footer {
   .nav-text { display: none; }
 }
 
+/* ===== HEADER "SERVICE AREA" DROPDOWN (desktop; the phone menu lists the same towns) ===== */
+.nav-links > li { white-space: nowrap; }
+/* Small laptops: labels stay on one line, so the row drops the wordmark and "Text us" (still in the top bar). */
+@media (min-width: 921px) and (max-width: 1240px) {
+  .nav-logo-text, .nav-text { display: none; }
+  .nav-links { gap: 14px; font-size: 12px; }
+}
+.nav-drop { position: relative; display: flex; align-items: center; gap: 2px; }
+.nav-drop-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--muted-strong);
+  cursor: pointer;
+}
+.nav-drop-toggle:hover, .nav-drop.open .nav-drop-toggle { color: var(--yellow); }
+.nav-drop-toggle svg { width: 12px; height: 12px; transition: transform 0.2s; }
+.nav-drop.open .nav-drop-toggle svg { transform: rotate(180deg); }
+.nav-drop-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  min-width: 220px;
+  padding: 8px 0;
+  list-style: none;
+  background: var(--navy-deep);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--yellow);
+  box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.6);
+}
+.nav-drop.open .nav-drop-menu { display: block; }
+.nav-drop-menu a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.nav-drop-menu a:hover, .nav-drop-menu a:focus-visible { background: var(--navy-mid); }
+.nav-drop-all { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line-strong); }
+.nav-drop-all a { color: var(--yellow); }
+
+/* ===== TOWN PAGES: credited town photo + sourced local facts ===== */
+/* Same darkening as .hero-bg, so the headline keeps its contrast on a bright sky. */
+.hero-media.hero-town { filter: brightness(0.55) saturate(0.85) contrast(1.05); }
+.town-credit {
+  padding: 10px 0;
+  background: var(--navy-deep);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted-strong);
+}
+.town-credit a, .lp-link { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
+.town-credit a:hover, .lp-link:hover { color: var(--cream); }
+.town-facts { background: var(--navy); }
+.town-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 44px 64px;
+  margin-top: 56px;
+}
+.town-fact { border-top: 1px solid var(--line-strong); padding-top: 24px; }
+.town-fact h3 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.town-fact p { font-size: 16px; line-height: 1.7; color: var(--muted-strong); }
+.town-fact .lp-link { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 700; }
+@media (max-width: 720px) {
+  .town-facts-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 36px; }
+}
+
 /* "How did you hear about us?" on the booking step (SEO wave 5). */
 .qualify-heard { margin-top: 24px; color: var(--navy-deep); }
 .qualify-heard-btn {

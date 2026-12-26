@@ -294,4 +294,47 @@ export const towns: Town[] = [
     metaDescription:
       "Licensed electrician serving Easton, MA. Panel upgrades, EV chargers, pool/hot tub circuits, landscape lighting, historic home work. Call (508) 622-5919.",
   },
+  {
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
+    slug: "middleborough",
+    townName: "Middleborough",
+    townFull: "Middleborough, MA",
+    heroTitle: "Licensed Electrician in",
+    heroTitleHighlight: "Middleborough, MA.",
+    heroSub:
+      "Owner-operated electrical work in Middleborough, or Middleboro if that's how you spell it. Panel upgrades, EV chargers, remodel wiring and repairs, done by Micah from quote to finish.",
+    heroPhoto: "/photos/work-finished-service.jpg",
+    bodyParagraphs: [
+      "When you call Powered Up from Middleborough, you get Micah Gentile. He is the owner and the licensed electrician who quotes the job, does the work and coordinates the inspection. No subs and no call center.",
+      "Panel work is a good example of what that looks like. Micah replaces 100A panels with 200A or 400A service, and swaps out Federal Pacific and Zinsco panels. If you are planning an EV charger, he checks what your panel can carry before he quotes the circuit.",
+      "He also wires additions and new homes, kitchens and baths, and new lighting, installs Enphase battery backup, and tracks down the problems that send people looking for an electrician: a breaker that keeps tripping, a dead outlet, old knob-and-tube or aluminum wiring.",
+    ],
+    housingNotes:
+      "Free estimates, and quotes are usually back within 24 hours. Powered Up is licensed and insured in Massachusetts and open Monday through Saturday, 7am to 7pm.",
+    // Permit answer: https://middleboroughma.gov/DocumentCenter/View/4974/Middleborough-Permitting-Guide
+    // Utility answer: https://www.mass.gov/info-details/massachusetts-municipally-owned-electric-companies
+    faqs: [
+      {
+        q: "Who pulls the wiring permit in Middleborough?",
+        a: "We do. The application goes in before the work starts. Micah files it and coordinates the inspection.",
+      },
+      {
+        q: "Is my electricity from National Grid or the town?",
+        a: "In Middleborough it's the town. Middleborough Gas & Electric is the municipal utility here, and it serves Lakeville too.",
+      },
+      {
+        q: "Do you cover South Middleboro and North Middleborough?",
+        a: "Yes, we work across the whole town, from Middleborough Center out to South Middleboro and North Middleborough. Put your street in the form notes and we'll take it from there.",
+      },
+    ],
+    metaTitle: "Electrician in Middleborough, MA | Powered Up LLC",
+    metaDescription:
+      "Licensed, owner-operated electrician serving Middleborough, MA. Panel upgrades, EV chargers, remodels and repairs, wiring permit pulled for you. Call (508) 622-5919.",
+  },
+];
+
+/** Menu order: Taunton (home town) first, then A to Z. */
+export const townsForMenu: Town[] = [
+  ...towns.filter((t) => t.slug === "taunton"),
+  ...towns.filter((t) => t.slug !== "taunton").sort((a, b) => a.townName.localeCompare(b.townName)),
 ];
