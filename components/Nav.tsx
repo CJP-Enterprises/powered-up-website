@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { services } from "@/lib/services";
-import { towns } from "@/lib/towns";
+import { townsForMenu } from "@/lib/towns";
 
 const PhoneIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -23,13 +23,19 @@ const BurgerIcon = ({ open }: { open: boolean }) =>
     </svg>
   );
 
-type NavLink = { href: string; label: string; match?: string };
+const Caret = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);
+
+type NavLink = { href: string; label: string; match?: string; towns?: boolean };
 
 const LINKS: NavLink[] = [
   { href: "/gallery", label: "Gallery", match: "/gallery" },
   { href: "/blog", label: "Blog", match: "/blog" },
   { href: "/services", label: "Services", match: "/services" },
-  { href: "/#area", label: "Service Area" },
+  { href: "/service-areas", label: "Service Area", match: "/service-areas", towns: true },
   { href: "/#reviews", label: "Reviews" },
   { href: "/#faq", label: "FAQ" },
   { href: "/contact", label: "Book a Call" },
@@ -38,11 +44,37 @@ const LINKS: NavLink[] = [
 export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [townsOpen, setTownsOpen] = useState(false);
+  const dropRef = useRef<HTMLLIElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const lastInput = useRef("");
 
-  // Close the mobile menu on route change.
+  // While the town list is open: Escape or a tap anywhere else closes it.
+  useEffect(() => {
+    if (!townsOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (dropRef.current?.contains(document.activeElement)) toggleRef.current?.focus();
+      setTownsOpen(false);
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!dropRef.current?.contains(e.target as Node)) setTownsOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [townsOpen]);
+
+  // Close both menus on route change.
   useEffect(() => {
     setOpen(false);
+    setTownsOpen(false);
   }, [pathname]);
+
+  const onTownPage = townsForMenu.some((t) => pathname === `/${t.slug}`);
 
   // Prevent body scroll while the mobile menu is open.
   useEffect(() => {
@@ -69,13 +101,70 @@ export default function Nav() {
         </Link>
 
         <ul className="nav-links">
-          {LINKS.map((l) => (
-            <li key={l.label}>
-              <Link href={l.href} className={isActive(l) ? "active" : undefined}>
-                {l.label}
-              </Link>
-            </li>
-          ))}
+          {LINKS.map((l) =>
+            l.towns ? (
+              <li
+                key={l.label}
+                className={`nav-drop${townsOpen ? " open" : ""}`}
+                ref={dropRef}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === "mouse") setTownsOpen(true);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType === "mouse") setTownsOpen(false);
+                }}
+                onPointerDown={(e) => {
+                  lastInput.current = e.pointerType;
+                }}
+                onKeyDown={() => {
+                  lastInput.current = "keyboard";
+                }}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) setTownsOpen(false);
+                }}
+              >
+                <Link href={l.href} className={isActive(l) || onTownPage ? "active" : undefined}>
+                  {l.label}
+                </Link>
+                <button
+                  ref={toggleRef}
+                  type="button"
+                  className="nav-drop-toggle"
+                  aria-label="Show service area towns"
+                  aria-expanded={townsOpen}
+                  aria-controls="nav-towns"
+                  // A mouse already opened it by hovering; only touch and keyboard toggle.
+                  onClick={() => setTownsOpen((v) => (lastInput.current === "mouse" ? true : !v))}
+                >
+                  <Caret />
+                </button>
+                <ul id="nav-towns" className="nav-drop-menu">
+                  {townsForMenu.map((t) => (
+                    <li key={t.slug}>
+                      <Link
+                        href={`/${t.slug}`}
+                        className={pathname === `/${t.slug}` ? "active" : undefined}
+                        onClick={() => setTownsOpen(false)}
+                      >
+                        {t.townName}
+                      </Link>
+                    </li>
+                  ))}
+                  <li className="nav-drop-all">
+                    <Link href="/service-areas" onClick={() => setTownsOpen(false)}>
+                      All service areas
+                    </Link>
+                  </li>
+                </ul>
+              </li>
+            ) : (
+              <li key={l.label}>
+                <Link href={l.href} className={isActive(l) ? "active" : undefined}>
+                  {l.label}
+                </Link>
+              </li>
+            )
+          )}
         </ul>
 
         <div className="nav-right">
@@ -129,8 +218,14 @@ export default function Nav() {
           </Link>
         ))}
 
-        <div className="mobile-menu-group-label">Towns We Serve</div>
-        {towns.map((t) => (
+        <Link
+          href="/service-areas"
+          className="mobile-menu-group-label"
+          onClick={() => setOpen(false)}
+        >
+          Service Area
+        </Link>
+        {townsForMenu.map((t) => (
           <Link
             key={t.slug}
             href={`/${t.slug}`}
@@ -140,6 +235,13 @@ export default function Nav() {
             {t.townFull}
           </Link>
         ))}
+        <Link
+          href="/service-areas"
+          className={`mobile-menu-sub${pathname === "/service-areas" ? " active" : ""}`}
+          onClick={() => setOpen(false)}
+        >
+          All service areas
+        </Link>
 
         <a href="tel:+15086225919" className="mobile-menu-cta" onClick={() => setOpen(false)}>
           <PhoneIcon />

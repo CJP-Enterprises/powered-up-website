@@ -52,6 +52,7 @@ Each major service has a dedicated landing page with detailed information, FAQs,
 - Raynham: https://www.poweredbymicah.com/raynham
 - Bridgewater: https://www.poweredbymicah.com/bridgewater
 - Easton: https://www.poweredbymicah.com/easton
+- Middleborough (Middleboro): https://www.poweredbymicah.com/middleborough
 
 ## Identity and Credentials
 - Licensed by the Commonwealth of Massachusetts

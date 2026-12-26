@@ -4,6 +4,7 @@ import RatingNote from "@/components/RatingNote";
 import ScrollReveal from "@/components/cjp-visual/ScrollReveal/ScrollReveal";
 import electrical from "@/components/cjp-visual/ScrollReveal/presets/electrical";
 import { services } from "@/lib/services";
+import { towns } from "@/lib/towns";
 import GoogleReviewsBand from "@/components/GoogleReviewsBand";
 import { getGoogleRating, isShowableLiveReview, PLACE_ID } from "@/lib/googleRating";
 import { normalizeReviewField } from "@/lib/showableReview";
@@ -671,11 +672,20 @@ export default async function Home() {
           </p>
 
           <ScrollReveal preset={electrical} className="towns-grid">
-            {TOWNS.map((t, i) => (
-              <div className={`town${i === 0 ? " hub" : ""}`} key={t}>
-                {t}
-              </div>
-            ))}
+            {TOWNS.map((t, i) => {
+              const cls = `town${i === 0 ? " hub" : ""}`;
+              // The tile keeps the short spelling "Middleboro"; the page uses the town's official one.
+              const page = towns.find((p) => p.townName === (t === "Middleboro" ? "Middleborough" : t));
+              return page ? (
+                <Link href={`/${page.slug}`} className={cls} key={t}>
+                  {t}
+                </Link>
+              ) : (
+                <div className={cls} key={t}>
+                  {t}
+                </div>
+              );
+            })}
           </ScrollReveal>
 
           <div className="area-cta">

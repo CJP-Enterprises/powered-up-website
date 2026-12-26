@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const townRoutes: MetadataRoute.Sitemap = towns.map((t) => ({
     url: `${SITE_URL}/${t.slug}`,
-    lastModified: lastModified(`app/${t.slug}/page.tsx`, "lib/towns.ts"),
+    lastModified: lastModified(`app/${t.slug}/page.tsx`, "lib/towns.ts", "lib/townDetails.ts"),
   }));
 
   // Blog posts are dated from their own frontmatter; omitted when the post has no valid date.
