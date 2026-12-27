@@ -59,21 +59,21 @@ export const towns: Town[] = [
       "Owner-operated electrical service for Brockton homeowners and businesses. Panel upgrades, EV chargers, troubleshooting, and remodel wiring across the city.",
     heroPhoto: "/photos/work-service-upgrade-victorian.jpg",
     bodyParagraphs: [
-      "Brockton is the largest city in our service area. Its housing stock reflects the city's history as a 19th-century industrial center — block after block of Victorian-era multi-family homes, triple-deckers, and worker housing built between roughly 1880 and 1920.",
-      "What that means electrically: many of these homes started with knob-and-tube wiring, then got layered with BX armored cable in the early-to-mid 20th century, then Romex from the 1940s on. Most Brockton homes we walk into have several wiring vintages mixed together by decades of partial upgrades and unit conversions.",
-      "Common Brockton calls: panel upgrades and service entrance replacements (often coordinated with insurance and city wiring inspector), knob-and-tube remediation for older multi-family properties, and rewiring projects tied to investor renovations and unit conversions.",
-      "We work with both owner-occupants and investor-owners across Brockton. Permits pulled with the City of Brockton Wiring Inspector, inspections coordinated, documentation provided.",
+      "Brockton work ranges from a single dead outlet to a full rewire of a triple-decker. Whichever it is, Micah Gentile quotes it, does it himself and coordinates the city inspection.",
+      "A building that has been updated a piece at a time can hold several kinds of wiring at once: knob-and-tube in one wall, armored cable in the next, newer Romex in the kitchen. Before anyone prices a rewire, it helps to know what is still live and what was left behind.",
+      "Common Brockton calls: panel upgrades and service entrance replacements, Federal Pacific and Zinsco panel swaps, knob-and-tube remediation in multi-family properties, and wiring for renovations and unit conversions.",
+      "We work with both owner-occupants and investor-owners across Brockton. If tenants live in the building, put the number of units in the form notes, along with which ones are affected.",
     ],
     housingNotes:
-      "Brockton's housing is heavily Victorian-era multi-families and triple-deckers from the late 1800s and early 1900s, with later infill of mid-century single-families and modern developments.",
+      "Free estimates for Brockton homes and multi-family buildings, with quotes usually back within 24 hours. Licensed and insured in Massachusetts.",
     faqs: [
       {
         q: "Do you handle multi-family electrical work in Brockton?",
         a: "Yes. Triple-deckers, two-families, and small multi-family conversions are common in Brockton. We handle full rewires, panel separations for unit-level metering, and code compliance work for unit conversions.",
       },
       {
-        q: "How quickly can you respond to Brockton service calls?",
-        a: "Brockton is well within our daily service radius from Taunton — usually same-day or next-day for non-emergency calls. Emergency calls are prioritized.",
+        q: "How quickly will I hear back about a Brockton job?",
+        a: "Quotes are usually back within 24 hours. Micah works Monday through Saturday, 7am to 7pm. For anything urgent, call (508) 622-5919 instead of using the form.",
       },
       {
         q: "Do you coordinate with the Brockton Wiring Inspector?",
@@ -330,6 +330,114 @@ export const towns: Town[] = [
     metaTitle: "Electrician in Middleborough, MA | Powered Up LLC",
     metaDescription:
       "Licensed, owner-operated electrician serving Middleborough, MA. Panel upgrades, EV chargers, remodels and repairs, wiring permit pulled for you. Call (508) 622-5919.",
+  },
+  {
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
+    slug: "sharon",
+    townName: "Sharon",
+    townFull: "Sharon, MA",
+    heroTitle: "Licensed Electrician in",
+    heroTitleHighlight: "Sharon, MA.",
+    heroSub:
+      "Panel upgrades, EV chargers, battery backup, additions and lighting for Sharon homes. One licensed electrician, Micah Gentile, from the first quote to the final inspection.",
+    heroPhoto: "/photos/work-solar-enphase.jpg",
+    bodyParagraphs: [
+      "Hiring an electrician in Sharon should not mean explaining the job three times. Micah owns Powered Up, answers the questions, writes the quote and does the wiring.",
+      "Thinking about backup power? Micah installs Enphase battery systems. Start with a short list of what has to stay on in an outage, such as the fridge, the heat, a well or sump pump, and the internet. That list decides the size of the system and which circuits it feeds.",
+      "The same goes for a new addition or a finished basement. Tell us early about the big loads you expect, like a heat pump, an induction range or a car charger, so the panel is sized once instead of twice.",
+    ],
+    housingNotes:
+      "Smaller jobs are welcome too: a breaker that won't hold, an outlet that quit, a new fixture over the table. Estimates are free, and Powered Up is licensed and insured in Massachusetts.",
+    // Permit answer: https://www.sharonma.gov/1222/Building-Division
+    faqs: [
+      {
+        q: "Do I need to be home for the electrical inspection in Sharon?",
+        a: "Plan on having someone there if the work is inside the house. Sharon inspects on Monday, Wednesday and Friday mornings, by appointment, so think ahead about who that could be.",
+      },
+      {
+        q: "Can you put in an EV charger and a battery together?",
+        a: "Yes, we install both. If you want one now and the other later, say so at the quote so the panel is planned for the pair.",
+      },
+      {
+        q: "Do you replace old panels in Sharon?",
+        a: "Yes. Micah upgrades 100A panels to 200A or 400A and replaces Federal Pacific and Zinsco panels. The brand is usually printed on the panel door, so have a look before you call.",
+      },
+    ],
+    metaTitle: "Electrician in Sharon, MA | Powered Up LLC | Panels, EV & Battery Backup",
+    metaDescription:
+      "Owner-operated, licensed electrician for Sharon, MA. Panel upgrades, EV chargers, Enphase battery backup, additions and repairs. Free estimates. Call (508) 622-5919.",
+  },
+  {
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
+    slug: "mansfield",
+    townName: "Mansfield",
+    townFull: "Mansfield, MA",
+    heroTitle: "Licensed Electrician in",
+    heroTitleHighlight: "Mansfield, MA.",
+    heroSub:
+      "Home electrical work in Mansfield, a town with its own electric company. EV chargers, service upgrades, remodel wiring and repairs, handled by the owner.",
+    heroPhoto: "/photos/work-tesla-charger-install.jpg",
+    bodyParagraphs: [
+      "Mansfield runs its own electric utility, so your power bill comes from the town. The wiring inside your house is where we come in.",
+      "For a car charger, three things shape the quote: how much room your panel has, how far the parking spot is from it, and what your car can accept. Before you call, note the size of your main breaker, where you park and which car you drive.",
+      "Remodeling a kitchen or bath? Bring us in before the walls are closed. Moving an outlet or adding an under-cabinet light is simple while the framing is open and a much bigger job afterwards.",
+    ],
+    housingNotes:
+      "Powered Up is owner-operated, licensed and fully insured in Massachusetts. Call or text Monday through Saturday, 7am to 7pm.",
+    // Utility answer: https://www.mansfieldelectric.com/1200/Residential-Service
+    // Permit answer: https://www.mansfieldma.com/270/Building-Permits
+    faqs: [
+      {
+        q: "Who is the electric company in Mansfield?",
+        a: "Mansfield Electric, the town's municipal utility. It provides electric service to all residential customers in town.",
+      },
+      {
+        q: "Will you handle the Mansfield electrical permit?",
+        a: "Yes. The town takes permits online, and paper copies are still available from the Building Department office at Town Hall. Micah pulls the permit and coordinates the inspection.",
+      },
+      {
+        q: "Can my panel take an EV charger?",
+        a: "It depends on the panel and what already runs on it. Micah checks the load as part of the quote. If the panel is too small, he can upgrade it to 200A or 400A.",
+      },
+    ],
+    metaTitle: "Electrician in Mansfield, MA | Powered Up LLC | EV Chargers & Panels",
+    metaDescription:
+      "Licensed electrician for Mansfield, MA homes on Mansfield Electric. EV chargers, panel upgrades, kitchen and bath wiring, repairs. Free estimates. Call (508) 622-5919.",
+  },
+  {
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
+    slug: "foxborough",
+    townName: "Foxborough",
+    townFull: "Foxborough, MA",
+    heroTitle: "Licensed Electrician in",
+    heroTitleHighlight: "Foxborough, MA.",
+    heroSub:
+      "Foxboro or Foxborough, it's the same electrician: Micah Gentile. Troubleshooting, panel replacements, new construction wiring and lighting, with the permit pulled for you.",
+    heroPhoto: "/photos/work-400a-install.jpg",
+    bodyParagraphs: [
+      "If something electrical is acting up at your place in Foxborough, start with what you noticed. Which breaker trips? What was running at the time? Does it happen when it rains? Write the answers down before you call, because they help narrow down the cause.",
+      "Sometimes a repair is not enough. A worn-out or undersized panel, or one made by Federal Pacific or Zinsco, is a replacement conversation, and Micah installs 100A, 200A and 400A service.",
+      "Building new or adding on? He wires additions and whole houses from rough-in to the last cover plate, and plans the lighting with you while changes are still easy to make.",
+    ],
+    housingNotes:
+      "You deal with one person the whole way. No subcontractors, no call center, free estimates, and quotes usually within 24 hours.",
+    faqs: [
+      {
+        q: "A breaker keeps tripping. Should I just reset it?",
+        a: "No. If it keeps tripping, leave it off and call (508) 622-5919. The breaker is telling you something, and the fix is finding out what.",
+      },
+      {
+        q: "Do you wire additions in Foxborough?",
+        a: "Yes, from rough-in to finish. Get the electrician involved while the plans are still on paper, so the panel, outlets and lighting are settled before framing.",
+      },
+      {
+        q: "Do you work in South Foxborough and West Foxborough?",
+        a: "Yes, we cover the whole town. Fill in the form above or call, and tell us the street and what you need done.",
+      },
+    ],
+    metaTitle: "Electrician in Foxborough, MA (Foxboro) | Powered Up LLC",
+    metaDescription:
+      "Licensed, owner-operated electrician in Foxborough, MA. Troubleshooting, panel replacement, additions, new construction and lighting. Free estimates. Call (508) 622-5919.",
   },
 ];
 
