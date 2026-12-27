@@ -223,4 +223,169 @@ export const townDetails: TownDetails[] = [
     ],
     faqs: [],
   },
+  {
+    slug: "brockton",
+    photo: {
+      src: "/photos/towns/brockton.webp",
+      alt: "Aerial view of downtown Brockton, MA",
+      credit: "Quintin Soloviev, CC BY 4.0, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Brockton,_Massachusetts.jpg",
+      position: "65% 50%",
+    },
+    facts: [
+      {
+        // https://brockton.gov/city-departments/building/
+        title: "What needs a wiring permit",
+        body: "Brockton's Building Department says its Electrical (Wiring) Permit applies to new wiring, electrical upgrades and fixture installations. Its staff also does the city's electrical inspections. Micah pulls the permit and coordinates the visit.",
+        link: { href: "https://brockton.gov/city-departments/building/", label: "Brockton Building Department" },
+      },
+      {
+        // https://brockton.gov/city-departments/building/
+        title: "The wiring inspector's day ends at 3pm",
+        body: "The city lists the wiring inspector's hours as 7am to 3pm, Monday through Friday. If you rent out a unit or work days, sort out who can open the door before the inspection is booked.",
+      },
+      {
+        // https://brockton.gov/city-departments/building/ (National Grid under Utilities)
+        // https://brockton.gov/news/community-electricity-program/
+        title: "National Grid, and a city program in the works",
+        body: "National Grid is the electric utility here. The city is also developing a community electricity program, which it describes as a vetted alternative to National Grid's default supply. Check the city's page for where it stands.",
+        link: { href: "https://brockton.gov/news/community-electricity-program/", label: "Brockton community electricity program" },
+      },
+      {
+        // https://en.wikipedia.org/wiki/Brockton,_Massachusetts
+        // https://brockton.gov/city-departments/planning/planning-the-future/
+        title: "Montello, Campello, Lovett Brook",
+        body: "Montello and Campello are villages within the city, each with its own commuter rail station. Lovett Brook is in the northwest, where Routes 24 and 27 meet. Name yours in the form notes with the street.",
+      },
+    ],
+    faqs: [
+      {
+        // https://brockton.gov/city-departments/building/
+        q: "Does a new light fixture need a permit in Brockton?",
+        a: "The city lists fixture installations under its Electrical (Wiring) Permit, along with new wiring and electrical upgrades. Micah pulls the permits for the work he does.",
+      },
+    ],
+  },
+  {
+    slug: "sharon",
+    photo: {
+      src: "/photos/towns/sharon.webp",
+      alt: "Sharon town center in Sharon, MA",
+      credit: "Marc N. Belanger, public domain, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Sharon_MA_Town_Center.jpg",
+      position: "22% 45%",
+    },
+    facts: [
+      {
+        // https://www.sharonma.gov/1222/Building-Division
+        title: "Inspections three mornings a week",
+        body: "Sharon does electrical inspections on Monday, Wednesday and Friday, 7am to 10am, by appointment only. The Electrical Inspector does not keep office hours. Micah coordinates the appointment as part of your job.",
+        link: { href: "https://www.sharonma.gov/1222/Building-Division", label: "Sharon Building Division" },
+      },
+      {
+        // https://www.sharonma.gov/1222/Building-Division (links the PDF below; its text was not read, so no requirement is stated)
+        // https://www.sharonma.gov/DocumentCenter/View/515/Energy-Storage-Systems-Installation-Requirements-PDF
+        title: "Battery storage has its own town document",
+        body: "The Building Division publishes installation requirements for energy storage systems. If battery backup is on your list, look it over while you are still planning.",
+        link: {
+          href: "https://www.sharonma.gov/DocumentCenter/View/515/Energy-Storage-Systems-Installation-Requirements-PDF",
+          label: "Sharon energy storage requirements (PDF)",
+        },
+      },
+      {
+        // https://www.sharonma.gov/1244/Stretch-Energy-Code
+        title: "A Stretch Energy Code town",
+        body: "Town Meeting voted in May 2017 to adopt the Stretch Energy Code, including its future editions. Building new or adding on? Ask the Building Division what it means for your plans before the electrical layout is final.",
+        link: { href: "https://www.sharonma.gov/1244/Stretch-Energy-Code", label: "Sharon Stretch Energy Code" },
+      },
+      {
+        // https://en.wikipedia.org/wiki/Sharon,_Massachusetts
+        title: "From Post Office Square to Lake Massapoag",
+        body: "Sharon's First Historic District follows North Main Street from Post Office Square to School Street, and Lake Massapoag is one of the town's most prominent features. We cover all of it, so just give us your street when you book.",
+      },
+    ],
+    faqs: [],
+  },
+  {
+    slug: "mansfield",
+    photo: {
+      src: "/photos/towns/mansfield.webp",
+      alt: "North Main Street in Mansfield, MA",
+      credit: "John Phelan, CC BY-SA 4.0, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:North_Main_Street,_Mansfield_MA.jpg",
+      position: "72% 35%",
+    },
+    facts: [
+      {
+        // https://www.mansfieldelectric.com/1200/Residential-Service
+        title: "The town owns the electric company",
+        body: "Mansfield Electric is one of 41 public power utilities in Massachusetts, and it serves every residential customer in town. Keep a recent bill handy when you ask about a service upgrade.",
+        link: { href: "https://www.mansfieldelectric.com/1200/Residential-Service", label: "Mansfield Electric residential service" },
+      },
+      {
+        // https://www.mansfieldelectric.com/1206/Energy-Star-Appliance-Rebates
+        title: "Look up the charger rebate first",
+        body: "Mansfield Electric has published rebate forms for EV chargers and heat pumps. Check the current year's terms on its page before you count on money back.",
+        link: { href: "https://www.mansfieldelectric.com/1206/Energy-Star-Appliance-Rebates", label: "Mansfield Electric rebates" },
+      },
+      {
+        // https://www.mansfieldelectric.com/1219/No-Cost-Home-Energy-Assessment
+        title: "A free look at your energy use",
+        body: "The utility works with Energy New England on no-cost home energy assessments that cover heating, lighting, weatherization and rebates. It is worth doing before you size a panel around new heating equipment.",
+        link: { href: "https://www.mansfieldelectric.com/1219/No-Cost-Home-Energy-Assessment", label: "Home energy assessment" },
+      },
+      {
+        // https://www.mansfieldma.com/270/Building-Permits
+        title: "Permits on a screen or on paper",
+        body: "The Building Department offers online permitting, and the instructions for scheduling an inspection are inside that same portal. Paper copies can still be requested at Town Hall.",
+        link: { href: "https://www.mansfieldma.com/270/Building-Permits", label: "Mansfield building permits" },
+      },
+      {
+        // https://en.wikipedia.org/wiki/Mansfield,_Massachusetts
+        title: "Which part of town?",
+        body: "We cover East Mansfield, Whiteville, Ginty Corner, Mansfield Center and the rest of town. Add your street in the project notes when you book.",
+      },
+    ],
+    faqs: [],
+  },
+  {
+    slug: "foxborough",
+    photo: {
+      src: "/photos/towns/foxborough.webp",
+      alt: "Aerial view of downtown Foxborough, MA",
+      credit: "Quintin Soloviev, CC BY 4.0, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Foxborough,_Massachusetts.jpg",
+      position: "18% 45%",
+    },
+    facts: [
+      {
+        // https://www.foxboroughma.gov/departments/inspections
+        title: "Inspections happen late in the day",
+        body: "Foxborough's Electrical Inspector lists inspection hours of 3pm to 5pm, Monday through Friday. That suits people who get home mid-afternoon. If you work later, line up someone to be at the house.",
+        link: { href: "https://www.foxboroughma.gov/departments/inspections", label: "Foxborough Inspections Department" },
+      },
+      {
+        // https://www.foxboroughma.gov/departments/inspections
+        title: "An hour for questions",
+        body: "The same page gives the Electrical Inspector's office hours as 2pm to 3pm, right before the inspection rounds. That is the time to reach the inspector with a question about your own house.",
+      },
+      {
+        // https://www.foxboroughma.gov/departments/inspections
+        title: "The permit portal changed in 2023",
+        body: "Foxborough has had a new online permitting portal since May 1, 2023. Micah pulls the electrical permit for your job and coordinates the inspection.",
+      },
+      {
+        // https://en.wikipedia.org/wiki/Foxborough,_Massachusetts
+        title: "Old names you may still hear",
+        body: "Quaker Hill is in South Foxborough, and Lakeview, also called Donkeyville, is in West Foxborough. They are historical names, so give us the street as well.",
+      },
+    ],
+    faqs: [
+      {
+        // https://www.foxboroughma.gov/departments/inspections
+        q: "What time are electrical inspections in Foxborough?",
+        a: "The town lists 3pm to 5pm, Monday through Friday, for the Electrical Inspector. We pull the permit and coordinate the visit.",
+      },
+    ],
+  },
 ];

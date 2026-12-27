@@ -53,6 +53,9 @@ Each major service has a dedicated landing page with detailed information, FAQs,
 - Bridgewater: https://www.poweredbymicah.com/bridgewater
 - Easton: https://www.poweredbymicah.com/easton
 - Middleborough (Middleboro): https://www.poweredbymicah.com/middleborough
+- Sharon: https://www.poweredbymicah.com/sharon
+- Mansfield: https://www.poweredbymicah.com/mansfield
+- Foxborough (Foxboro): https://www.poweredbymicah.com/foxborough
 
 ## Identity and Credentials
 - Licensed by the Commonwealth of Massachusetts

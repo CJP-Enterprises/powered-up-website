@@ -674,8 +674,8 @@ export default async function Home() {
           <ScrollReveal preset={electrical} className="towns-grid">
             {TOWNS.map((t, i) => {
               const cls = `town${i === 0 ? " hub" : ""}`;
-              // The tile keeps the short spelling "Middleboro"; the page uses the town's official one.
-              const page = towns.find((p) => p.townName === (t === "Middleboro" ? "Middleborough" : t));
+              // The tile keeps the short spelling ("Middleboro", "Foxboro"); the page uses the town's official one.
+              const page = towns.find((p) => p.townName === t || p.townName === `${t}ugh`);
               return page ? (
                 <Link href={`/${page.slug}`} className={cls} key={t}>
                   {t}
