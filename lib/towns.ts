@@ -91,33 +91,34 @@ export const towns: Town[] = [
     heroTitle: "Licensed Electrician in",
     heroTitleHighlight: "Plymouth, MA.",
     heroSub:
-      "Owner-operated electrical service for Plymouth homeowners — from historic colonial homes near the waterfront to newer construction in the outer neighborhoods.",
+      "Panel upgrades, EV chargers, recessed lighting and old-house wiring in Plymouth. Micah Gentile owns the company, holds the tools and pulls the permit.",
     heroPhoto: "/photos/work-service-upgrade-victorian.jpg",
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
     bodyParagraphs: [
-      "Plymouth's housing covers the full range of New England housing history — 18th and 19th century colonial and Cape Cod homes near the historic district and waterfront, post-war ranches and capes in the mid-century neighborhoods, and modern construction in the outer parts of town.",
-      "Older Plymouth homes often have layered wiring from decades of partial updates. Many were originally wired with knob-and-tube, then had BX or Romex added in pieces over the years. Insurance reviews and home sales frequently flag legacy K&T as a concern.",
-      "Newer construction, especially homes built since 2000, generally has modern panels and wiring — but often needs additions for EV chargers, hot tubs, pools, and other modern loads that weren't part of the original design.",
-      "We serve Plymouth regularly and coordinate permits and inspections with the Plymouth Wiring Inspector. From the village historic district to the further-out residential streets, we cover the full town.",
+      "Plymouth has houses from very different years, so it helps to know roughly how old yours is before you call.",
+      "In an older house, the subject is often what is still behind the plaster. Knob-and-tube that was added to over the decades, or aluminum branch wiring, can be replaced in stages, starting with the circuits in the worst shape. A Federal Pacific or Zinsco panel should be on the list too.",
+      "In a newer house, the wiring may be fine and the wish list is the issue: a Level 2 charger in the garage, recessed lights in a room that only has a lamp outlet, or moving up to 200A or 400A service because of what you plan to add next.",
+      "Either way, the person who quotes the job is the person who does it.",
     ],
     housingNotes:
-      "Plymouth has historic colonial and Cape Cod homes near the waterfront and downtown, mid-century neighborhoods inland, and modern construction in the outer parts of town.",
+      "Estimates are free and usually back within 24 hours. Powered Up is a licensed Massachusetts electrical contractor with full general liability insurance on every job.",
     faqs: [
       {
-        q: "Do you work on historic Plymouth homes?",
-        a: "Yes. We routinely work on pre-1900 colonial and Cape Cod homes in Plymouth, including knob-and-tube remediation, service upgrades, and modern circuit additions without unnecessary wall demolition. Older homes need an electrician who understands the layered wiring history.",
+        q: "Can you upgrade an electrical panel in Plymouth?",
+        a: "Yes. Micah replaces and upgrades panels at 100A, 200A and 400A, including Federal Pacific and Zinsco units. Tell us what you want to add, such as a charger or a heat pump, so the new panel is sized for it.",
       },
       {
-        q: "Can you install hot tub or pool electrical?",
-        a: "Yes. Pool and hot tub wiring requires dedicated GFCI-protected circuits, proper bonding, and code-compliant burial depths for underground runs. We handle the full electrical scope including coordination with the Plymouth inspector.",
+        q: "Do you install recessed lighting?",
+        a: "Yes, in finished rooms and in remodels. Measure the room and check whether there is attic space or a finished floor above the ceiling. That has a lot to do with how the wire gets there.",
       },
       {
-        q: "Do you serve all of Plymouth or just specific neighborhoods?",
-        a: "All of Plymouth, including the village, North Plymouth, Manomet, Cedarville, and the surrounding residential areas. Plymouth is part of our regular daily service radius.",
+        q: "Do you work on older Plymouth homes?",
+        a: "Yes. Knob-and-tube and aluminum wiring repairs, service upgrades and new circuits are all work we do. If an insurer or a home inspector sent you a report, copy what it says about the wiring into your project description.",
       },
     ],
-    metaTitle: "Electrician in Plymouth, MA | Powered Up LLC | Historic & Modern Homes",
+    metaTitle: "Electrician in Plymouth, MA | Powered Up LLC | Panels & EV Chargers",
     metaDescription:
-      "Licensed electrician serving Plymouth, MA. Historic home wiring, panel upgrades, pool and hot tub circuits, EV chargers. Free quotes within 24 hours. Call (508) 622-5919.",
+      "Licensed, owner-operated electrician in Plymouth, MA. Panel upgrades, EV charger installation, recessed lighting, old-house wiring. Free estimates. Call (508) 622-5919.",
   },
   {
     slug: "boston",
@@ -438,6 +439,147 @@ export const towns: Town[] = [
     metaTitle: "Electrician in Foxborough, MA (Foxboro) | Powered Up LLC",
     metaDescription:
       "Licensed, owner-operated electrician in Foxborough, MA. Troubleshooting, panel replacement, additions, new construction and lighting. Free estimates. Call (508) 622-5919.",
+  },
+  {
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
+    slug: "norton",
+    townName: "Norton",
+    townFull: "Norton, MA",
+    heroTitle: "Licensed Electrician in",
+    heroTitleHighlight: "Norton, MA.",
+    heroSub:
+      "Kitchens, baths and the panel behind them. Powered Up is an owner-operated electrical contractor from Taunton that works in Norton.",
+    heroPhoto: "/photos/work-panel-install-02.jpg",
+    bodyParagraphs: [
+      "A remodel is often when a Norton homeowner finds out what the wiring can and can't do. The new range wants its own circuit, the island needs outlets, and the panel in the basement turns out to be full.",
+      "Powered Up handles the electrical side of kitchens and baths, including a panel upgrade if the room needs one. If you already have a contractor, share the schedule with Micah early so the wiring is not what holds up the walls.",
+      "Not remodeling? Half-dead rooms and lights that flicker when the dryer starts are good reasons to call. If a switch or outlet feels hot, stop using it and call right away.",
+    ],
+    housingNotes:
+      "Every job is insured and done by the owner, a licensed electrician. Estimates cost nothing, and quotes are usually back within 24 hours.",
+    faqs: [
+      {
+        q: "When should I call an electrician for a kitchen remodel?",
+        a: "Once you have a layout and an appliance list, and before the drywall goes up. Those two things tell Micah how many circuits the room needs.",
+      },
+      {
+        q: "My panel has no open slots. Do I need a new one?",
+        a: "Not always. It depends on the panel's size, make and age, and on what you are adding. Text a photo with the panel door open to (508) 622-5919 and ask.",
+      },
+      {
+        q: "Do you cover Chartley as well as Norton Center?",
+        a: "Yes, both, and everything in between. Use the form above or call (508) 622-5919, Monday through Saturday, 7am to 7pm.",
+      },
+    ],
+    metaTitle: "Electrician in Norton, MA | Powered Up LLC | Remodels & Panels",
+    metaDescription:
+      "Licensed, owner-operated electrician for Norton, MA. Kitchen and bath wiring, panel upgrades, EV chargers and repairs, permit pulled for you. Call (508) 622-5919.",
+  },
+  {
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
+    slug: "berkley",
+    townName: "Berkley",
+    townFull: "Berkley, MA",
+    heroTitle: "Licensed Electrician in",
+    heroTitleHighlight: "Berkley, MA.",
+    heroSub:
+      "Car chargers, additions and new homes in Berkley, wired by Micah Gentile of Powered Up in Taunton.",
+    heroPhoto: "/photos/work-tesla-charger-install.jpg",
+    bodyParagraphs: [
+      "An addition is more than a few new outlets. The rooms you add bring their own heating, cooling and lighting, and all of it lands on a panel that was chosen for the house as it used to be.",
+      "So write down everything you expect to run, including what you might buy in a few years. A second refrigerator, a heat pump and a car charger add up quickly. Micah can then quote the new circuits and any panel upgrade as one job.",
+      "Building from scratch? Walk the plans room by room and mark where the bed, the desk and the television will go. Outlets and switches are easy to move on paper.",
+    ],
+    housingNotes:
+      "Powered Up was founded in Taunton in 2024. It is licensed and insured in Massachusetts, and Micah does the work himself.",
+    faqs: [
+      {
+        q: "What should I send for an EV charger quote?",
+        a: "Text (508) 622-5919 with a photo of the panel, door open, and one of where you park. Add the make of the car and a rough distance between the two spots.",
+      },
+      {
+        q: "Do you wire new houses in Berkley?",
+        a: "Yes, whole houses and additions. Email the plans to micah.gentile@poweredbymicah.com as early as you can so outlet, lighting and panel locations are settled before framing is closed in.",
+      },
+      {
+        q: "Will my panel handle a Level 2 charger?",
+        a: "Micah works that out during the quote from the panel's size and what is already on it. When it falls short, he can quote a panel upgrade along with the charger.",
+      },
+    ],
+    metaTitle: "Electrician in Berkley, MA | Powered Up LLC | EV Chargers & Additions",
+    metaDescription:
+      "Licensed, insured electrician for Berkley, MA. EV chargers, additions, new home wiring, panel upgrades and repairs. Free estimates. Call (508) 622-5919.",
+  },
+  {
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
+    slug: "dighton",
+    townName: "Dighton",
+    townFull: "Dighton, MA",
+    heroTitle: "Licensed Electrician in",
+    heroTitleHighlight: "Dighton, MA.",
+    heroSub:
+      "Old wiring, old panels and the rooms that never had enough outlets. Powered Up rewires and repairs Dighton homes, and the owner does the electrical work himself.",
+    heroPhoto: "/photos/work-finished-service.jpg",
+    bodyParagraphs: [
+      "Owning an older home in Dighton can mean living with somebody else's electrical decisions. Two-prong outlets, extension cords behind the couch and a fuse box nobody wants to touch are common signs that it is time for a look.",
+      "Knob-and-tube and early aluminum wiring do not always mean gutting the house. Ask which circuits are still live on the old wiring, which should be replaced first and which can wait, and plan the work in that order.",
+      "If you are buying, ask before you close. A photo of the panel and the inspector's notes are enough to start talking about what an upgrade would involve.",
+    ],
+    housingNotes:
+      "Free estimates, with full general liability insurance on every job. Call or text (508) 622-5919 and Micah is the one who answers for the work.",
+    faqs: [
+      {
+        q: "How do I know if my house has knob-and-tube wiring?",
+        a: "Look for white porcelain knobs and tubes along the joists in an unfinished basement or attic. Leave it alone if you find it, take a picture from where you stand, and text it to (508) 622-5919.",
+      },
+      {
+        q: "Can you replace a fuse box?",
+        a: "Yes. Micah installs new breaker panels at 100A, 200A and 400A. The right size depends on what the house runs now and what you plan to add.",
+      },
+      {
+        q: "Do you go to North Dighton and Segreganset?",
+        a: "Yes, and South Dighton too. We work across the whole town.",
+      },
+    ],
+    metaTitle: "Electrician in Dighton, MA | Powered Up LLC | Old-House Wiring",
+    metaDescription:
+      "Licensed electrician for Dighton, MA. Knob-and-tube and aluminum wiring, fuse box and panel replacement, repairs and lighting. Free estimates. Call (508) 622-5919.",
+  },
+  {
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
+    slug: "lakeville",
+    townName: "Lakeville",
+    townFull: "Lakeville, MA",
+    heroTitle: "Licensed Electrician in",
+    heroTitleHighlight: "Lakeville, MA.",
+    heroSub:
+      "Battery backup, service upgrades and outdoor lighting for Lakeville homes, from a licensed electrician who does his own work.",
+    heroPhoto: "/photos/work-solar-enphase.jpg",
+    bodyParagraphs: [
+      "When the lights go out in Lakeville, what stops working first at your house? For a home on a private well, the answer may be the water. That is the kind of thing to think through before you choose a backup system.",
+      "Micah installs Enphase battery backup. Before you call, sort your circuits into two lists: what must stay on and what can wait. Mention any big loads you plan to add, because they change both the battery and the panel.",
+      "Outdoor lighting is the smaller project people put off. Walk the driveway, the steps and the path to the water after dark, and mark where you slow down. Those are the spots to light.",
+    ],
+    housingNotes:
+      "Licensed and insured in Massachusetts, open Monday through Saturday from 7am to 7pm, with free estimates.",
+    // Utility answer: https://www.mass.gov/service-details/massachusetts-municipally-owned-electric-companies
+    faqs: [
+      {
+        q: "What can a home battery keep running?",
+        a: "That depends on how many batteries you install and what you connect to them. A sensible list to start from is the refrigerator, the heating system, a well pump, some lights and the internet.",
+      },
+      {
+        q: "Is all of Lakeville on Middleborough Gas & Electric?",
+        a: "Don't count on it. Some addresses are, so look at your own bill. Have it handy when you ask about a service upgrade.",
+      },
+      {
+        q: "Do you put in outdoor and pathway lights?",
+        a: "Yes. Tell us which areas are dark and whether there is already an outdoor outlet nearby, and we'll price it from there.",
+      },
+    ],
+    metaTitle: "Electrician in Lakeville, MA | Powered Up LLC | Backup & Upgrades",
+    metaDescription:
+      "Licensed electrician for Lakeville, MA. Enphase battery backup, service and panel upgrades, outdoor lighting, EV chargers and repairs. Call (508) 622-5919.",
   },
 ];
 

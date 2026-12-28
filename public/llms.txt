@@ -56,6 +56,10 @@ Each major service has a dedicated landing page with detailed information, FAQs,
 - Sharon: https://www.poweredbymicah.com/sharon
 - Mansfield: https://www.poweredbymicah.com/mansfield
 - Foxborough (Foxboro): https://www.poweredbymicah.com/foxborough
+- Norton: https://www.poweredbymicah.com/norton
+- Berkley: https://www.poweredbymicah.com/berkley
+- Dighton: https://www.poweredbymicah.com/dighton
+- Lakeville: https://www.poweredbymicah.com/lakeville
 
 ## Identity and Credentials
 - Licensed by the Commonwealth of Massachusetts

@@ -1885,6 +1885,10 @@ footer {
   top: 100%;
   left: -20px;
   min-width: 220px;
+  /* The town list is taller than a small laptop screen: scroll inside the menu. */
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 8px 0;
   list-style: none;
   background: var(--navy-deep);

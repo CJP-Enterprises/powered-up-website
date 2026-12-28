@@ -388,4 +388,223 @@ export const townDetails: TownDetails[] = [
       },
     ],
   },
+  // Home-age figures below (Norton, Berkley, Dighton, Lakeville, Plymouth) are computed from Census
+  // ACS 2020-2024 5-year table B25034, https://data.census.gov/table/ACSDT5Y2024.B25034 , read through
+  // https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25034&geo_ids=060%7C05000US25005,060%7C05000US25023
+  // They are survey estimates of housing units, so the copy says "about".
+  {
+    slug: "norton",
+    photo: {
+      src: "/photos/towns/norton.webp",
+      alt: "Town Common in Norton, MA",
+      credit: "Marc N. Belanger, public domain, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Norton_Town_Common.jpg",
+      position: "85% 35%",
+    },
+    facts: [
+      {
+        // https://www.nortonma.gov/283/Online-Permitting
+        title: "Every sign-off has to be in",
+        body: "Norton takes electrical permit applications online, and its Building Department issues them. The town does not treat a permit as officially submitted until all the sign-offs are approved, so sending the form is only the first step.",
+        link: { href: "https://www.nortonma.gov/283/Online-Permitting", label: "Norton online permitting" },
+      },
+      {
+        // https://www.nortonma.gov/Faq.aspx?QID=99
+        title: "Inspections need 24 hours' notice",
+        body: "The licensed electrician calls the department to request the inspection, and it requires a 24-hour notice. If you are the one opening the door, tell Micah which days you can be home.",
+        link: { href: "https://www.nortonma.gov/Faq.aspx?QID=99", label: "Norton electrical inspection FAQ" },
+      },
+      {
+        // Census ACS B25034, see the note above "norton"
+        title: "The 1980s were the big decade",
+        body: "Census estimates show more of Norton's homes went up in the 1980s than in any other single decade. About 46% are older than that, and about 11% date from 1939 or earlier. When you call, tell us roughly when your house was built and whether the panel was ever changed.",
+      },
+      {
+        // https://en.wikipedia.org/wiki/Norton,_Massachusetts
+        title: "Norton Center, Chartley and the water",
+        body: "Norton Center and Chartley are the two villages, and Routes 123 and 140 and I-495 all cross the town. The Wading River, the Canoe River, Norton Reservoir and Winnecunnet Pond are here too. If your street is one that maps get wrong, give us the nearest of those.",
+      },
+    ],
+    faqs: [
+      {
+        // https://www.nortonma.gov/Faq.aspx?QID=99
+        q: "Does electrical work in Norton have to be done by a licensed electrician?",
+        a: "The town's own FAQ says state law requires anyone performing electrical work to be licensed by the state. Micah is a licensed Massachusetts electrician, and he does the work himself.",
+      },
+    ],
+  },
+  {
+    slug: "berkley",
+    photo: {
+      src: "/photos/towns/berkley.webp",
+      alt: "Berkley Town Hall in Berkley, MA",
+      credit: "Kenneth C. Zirkel, CC BY-SA 4.0, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Berkley_(Massachusetts)_Town_Hall.jpg",
+      position: "80% 5%",
+    },
+    facts: [
+      {
+        // https://townofberkleyma.gov/building-inspector/
+        // https://townofberkleyma.gov/wp-content/uploads/2026/08/wiring_permits_-_Town-of-Berkley.pdf (names the Inspector of Wires)
+        title: "Where the permit form lives",
+        body: "Berkley keeps its Electrical Permit with the other forms on the Building Inspector's page. The official who covers wiring is called the Inspector of Wires. You can leave the form to us.",
+        link: { href: "https://townofberkleyma.gov/building-inspector/", label: "Berkley Building Inspector" },
+      },
+      {
+        // https://www.mass.gov/service-details/massachusetts-municipally-owned-electric-companies
+        title: "Power from TMLP",
+        body: "The state's list of municipal electric companies names the Taunton Municipal Lighting Plant, TMLP for short, for Berkley. Have a recent bill out when you ask about a bigger service.",
+      },
+      {
+        // Census ACS B25034, see the note above "norton"
+        title: "A town that filled in after 1980",
+        body: "About 60% of Berkley's homes were built between 1980 and 2009, and the 1990s alone account for about 29%, by Census estimates. A house from those years can still have its first panel. Check the amp rating on the main breaker before you plan a heat pump or a car charger.",
+      },
+      {
+        // https://en.wikipedia.org/wiki/Berkley,_Massachusetts
+        title: "Which side of Route 24 are you on?",
+        body: "The highway cuts Berkley in two. The Taunton River is the western edge, Assonet Bay is to the south, and Route 79 follows the Lakeville line. Myricks or Berkley Common is a good enough landmark if your road is hard to find.",
+      },
+    ],
+    faqs: [
+      {
+        // https://www.mass.gov/service-details/massachusetts-municipally-owned-electric-companies
+        q: "Which electric company covers Berkley?",
+        a: "The state lists the Taunton Municipal Lighting Plant (TMLP) for Berkley. Your bill will confirm it for your address.",
+      },
+    ],
+  },
+  {
+    slug: "dighton",
+    photo: {
+      src: "/photos/towns/dighton.webp",
+      alt: "Dighton Town Hall in Dighton, MA",
+      credit: "Kenneth C. Zirkel, CC BY-SA 4.0, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Dighton_Town_Hall,_Massachusetts.jpg",
+      position: "60% 60%",
+    },
+    facts: [
+      {
+        // https://dighton-ma.gov/238/Building
+        title: "Dighton uses PermitLink",
+        body: "The Building department has its own Electrical Inspector. Permits can be applied for and paid online through PermitLink, with the supporting documents attached. Micah files the electrical permit for the work he does.",
+        link: { href: "https://dighton-ma.gov/238/Building", label: "Dighton Building department" },
+      },
+      {
+        // https://dighton-ma.gov/460/Permit-Applications
+        title: "You can read the form first",
+        body: "The town posts its Electrical Permit Application as a PDF beside the other permit applications. It is there if you like to see the paperwork before a project starts.",
+        link: { href: "https://dighton-ma.gov/460/Permit-Applications", label: "Dighton permit applications" },
+      },
+      {
+        // Census ACS B25034, see the note above "norton"
+        title: "More than a quarter of homes predate 1940",
+        body: "Census estimates put about 27% of Dighton's homes at 1939 or earlier, and about 54% before 1980. If yours is one of the old ones, look along the open framing in the basement or attic. If you see porcelain knobs or cloth-covered wire, don't touch them. Text a photo to (508) 622-5919.",
+      },
+      {
+        // https://en.wikipedia.org/wiki/Dighton,_Massachusetts
+        title: "North Dighton, Segreganset, South Dighton",
+        body: "Add Chestnut Tree Corner and Wheeler's Corner and you have the local names. Route 138 runs through town, the Taunton River is its eastern edge, and the new bridge to Berkley opened in 2015.",
+      },
+    ],
+    faqs: [
+      {
+        // https://dighton-ma.gov/238/Building
+        q: "Can a Dighton permit be filed online?",
+        a: "Yes. The town takes permit applications and payments online through PermitLink. We take care of the electrical permit on our jobs and coordinate the inspection.",
+      },
+    ],
+  },
+  {
+    slug: "plymouth",
+    photo: {
+      src: "/photos/towns/plymouth.webp",
+      alt: "Plymouth Beach at Warren Cove in Plymouth, MA",
+      credit: "John Phelan, CC BY-SA 3.0, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Plymouth_Beach,_Warren_Cove_MA.jpg",
+      position: "50% 100%",
+    },
+    facts: [
+      {
+        // https://plymouth-ma.gov/352/Downloadable-Forms
+        title: "The electrician has to pull the permit",
+        body: "Plymouth requires registered licensed electricians to pull electrical permits. The application can be filed online through OpenGov, or printed and turned in to Inspectional Services.",
+        link: { href: "https://plymouth-ma.gov/352/Downloadable-Forms", label: "Plymouth permit forms" },
+      },
+      {
+        // https://plymouth-ma.gov/DocumentCenter/View/1014 (state application form, Rev. 1/2023, town copy)
+        title: "What the application asks about",
+        body: "The form wants the existing and new service size, overhead or underground, and the number of meters. It also has fields for the level of an EV charger and for battery storage. A photo of your panel label and meter, texted to (508) 622-5919, is a useful start.",
+        link: { href: "https://plymouth-ma.gov/DocumentCenter/View/1014", label: "Electrical permit application (PDF)" },
+      },
+      {
+        // https://plymouth-ma.gov/352/Downloadable-Forms
+        // https://plymouth-ma.gov/Directory.aspx?did=22
+        title: "Inspections are requested by email",
+        body: "To request an inspection, the town's Electrical Inspection form is emailed to Inspection Scheduling. The Wiring Inspectors are part of Inspectional Services. We coordinate the inspection as part of the job.",
+      },
+      {
+        // Census ACS B25034, see the note above "norton"
+        title: "Old houses and new ones, in numbers",
+        body: "By Census estimates, about 16% of Plymouth's homes date from 1939 or earlier and about 29% were built in 2000 or later. One might need its old wiring replaced, while the other only needs a circuit for a car. Include the year your house was built when you describe the project.",
+      },
+      {
+        // https://en.wikipedia.org/wiki/Plymouth,_Massachusetts
+        title: "From North Plymouth to Cedarville",
+        body: "We also cover Plymouth Center, West Plymouth, Manomet, White Horse Beach, The Pinehills and South Plymouth. Tell us the village as well as the street, and whether you are closer to Route 3, 3A, 44 or 80.",
+      },
+    ],
+    faqs: [
+      {
+        // https://plymouth-ma.gov/352/Downloadable-Forms
+        q: "Who can pull an electrical permit in Plymouth?",
+        a: "The town requires a registered licensed electrician to do it. Micah is licensed in Massachusetts and pulls the permit for the work he does.",
+      },
+    ],
+  },
+  {
+    slug: "lakeville",
+    photo: {
+      src: "/photos/towns/lakeville.webp",
+      alt: "Assawompset Pond in Lakeville, MA",
+      credit: "T.S. Custadio, CC BY-SA 3.0, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Lakeville_Assawomsett.jpg",
+      position: "60% 58%",
+    },
+    facts: [
+      {
+        // https://www.lakevillema.org/186/Building
+        title: "Online beats paper here",
+        body: "Lakeville's Building Department offers online permitting through Viewpoint. It still accepts a paper application, but warns that paper may delay the permit, especially when required information is missing.",
+        link: { href: "https://www.lakevillema.org/186/Building", label: "Lakeville Building Department" },
+      },
+      {
+        // https://www.lakevillema.org/186/Building
+        title: "What goes with the application",
+        body: "The town asks for the state application filled out, with copies of the license, liability insurance and state workers' compensation, and a current email. The town has its own Wiring Inspector. Before any job is scheduled, ask who files the permit. When you hire us, Micah does.",
+      },
+      {
+        // https://www.mass.gov/service-details/massachusetts-municipally-owned-electric-companies
+        title: "Check whose name is on your bill",
+        body: "Some Lakeville addresses are served by Middleborough Gas & Electric, a municipal utility. Don't assume yours matches a friend's across town. The name on the bill tells you who to call in an outage.",
+      },
+      {
+        // Census ACS B25034, see the note above "norton"
+        title: "About four in ten homes are pre-1980",
+        body: "Census estimates say about 42% of homes in Lakeville were built before 1980, and the 1980s added more than any other decade. If yours still has its original panel, find out its size before you shop for a car charger or a heat pump.",
+      },
+      {
+        // https://en.wikipedia.org/wiki/Lakeville,_Massachusetts
+        title: "A town arranged around its ponds",
+        body: "Assawompset, Long Pond, Pocksha and the Great and Little Quittacas define the town. Routes 18, 79, 105 and 140 run through it, and there is a village called North Lakeville. If you live down a pond road, text us a map pin with your address.",
+      },
+    ],
+    faqs: [
+      {
+        // https://www.lakevillema.org/186/Building
+        q: "Can a Lakeville wiring permit be filed on paper?",
+        a: "Yes, the town accepts a paper application. It also says paper may delay the permit, especially if required information is missing. Online permitting is available too.",
+      },
+    ],
+  },
 ];
