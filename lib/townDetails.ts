@@ -607,4 +607,225 @@ export const townDetails: TownDetails[] = [
       },
     ],
   },
+  {
+    slug: "kingston",
+    photo: {
+      src: "/photos/towns/kingston.webp",
+      alt: "Delano's Wharf on Kingston Bay, MA",
+      credit: "KnowledgeNerd02364, CC BY-SA 4.0, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Delano's_Wharf_(Kingston_Bay).jpg",
+      position: "62% 30%",
+    },
+    facts: [
+      {
+        // https://kingstonma.gov/182/Building-Inspections-Zoning
+        title: "Three jobs, one department",
+        body: "Kingston puts building, inspections and zoning under one roof. Its page links the town's application for a permit to perform electrical work, so you can see what is asked. Micah pulls that permit for the work he does.",
+        link: { href: "https://kingstonma.gov/182/Building-Inspections-Zoning", label: "Kingston Building, Inspections & Zoning" },
+      },
+      {
+        // https://kingstonma.gov/182/Building-Inspections-Zoning
+        title: "The inspection is booked by phone",
+        body: "The department asks people to call to schedule an electrical inspection. We coordinate it for our jobs. All you need to do is tell us which days somebody can be home.",
+      },
+      {
+        // https://en.wikipedia.org/wiki/Rocky_Nook,_Massachusetts
+        title: "Rocky Nook began as a summer place",
+        body: "This small peninsula, where the Jones River meets the water, was once a summer resort. Its cottages are now largely year-round homes. If yours is one of them, ask whether the wiring was ever updated for winter living.",
+      },
+      {
+        // MHC Reconnaissance Survey, Kingston, 1981:
+        // https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/kin.pdf
+        title: "Bungalows on Elm and Main",
+        body: "A 1981 state survey describes early-1900s bungalows and cottages at Rocky Nook and along Elm and Main Streets. If yours is one, have the panel and its location looked at before you plan a remodel. A panel needs clear space in front of it.",
+      },
+    ],
+    faqs: [
+      {
+        // https://kingstonma.gov/182/Building-Inspections-Zoning
+        q: "Who do I contact about an electrical permit in Kingston?",
+        a: "The town's Building, Inspections & Zoning Department. If Powered Up is doing the work, Micah pulls the permit and coordinates the inspection.",
+      },
+    ],
+  },
+  {
+    slug: "pembroke",
+    photo: {
+      src: "/photos/towns/pembroke.webp",
+      alt: "Oldham Pond in Pembroke, MA",
+      credit: "John Phelan, CC BY 3.0, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Oldham_Pond,_Pembroke_MA.jpg",
+      position: "85% 10%",
+    },
+    facts: [
+      {
+        // https://www.pembroke-ma.gov/1754/Building-Inspectional-Services
+        title: "Electrical permits are on the town's platform",
+        body: "Pembroke's building, electrical, sheet metal, plumbing and gas permits are all available on its online platform, called Simplicity. Every application needs a workers' compensation affidavit with it.",
+        link: {
+          href: "https://www.pembroke-ma.gov/1754/Building-Inspectional-Services",
+          label: "Pembroke Building & Inspectional Services",
+        },
+      },
+      {
+        // https://www.pembroke-ma.gov/1754/Building-Inspectional-Services
+        title: "Next day, or the next opening",
+        body: "The town schedules inspections for the following day or the earliest time available. That can be short notice for a household, so line up who will be there before the work wraps up.",
+      },
+      {
+        // https://www.pembroke-ma.gov/1719/Discover-Pembroke
+        title: "Cottage colonies around the ponds",
+        body: "The town's own history says summer visitors led to numerous dense cottage colonies along the pond shores. Oldham, Furnace, Stetson, and Great and Little Sandy Bottom are the names to know. If your house started as a cottage, find out what size service it has before you add electric heat.",
+        link: { href: "https://www.pembroke-ma.gov/1719/Discover-Pembroke", label: "Discover Pembroke" },
+      },
+      {
+        // https://www.pembroke-ma.gov/1719/Discover-Pembroke
+        title: "A 1950s growth spurt",
+        body: "Pembroke says much of its growth came during the 1950s, when the population almost doubled. A house from that decade was wired long before car chargers and heat pumps, unless someone has updated it since.",
+      },
+    ],
+    faqs: [
+      {
+        // https://www.pembroke-ma.gov/1754/Building-Inspectional-Services
+        q: "How soon can an electrical inspection happen in Pembroke?",
+        a: "The town says inspections are scheduled for the next day or at the earliest date and time available. We coordinate it once the work is ready.",
+      },
+    ],
+  },
+  {
+    slug: "hanover",
+    photo: {
+      src: "/photos/towns/hanover.webp",
+      alt: "The Stetson House in Hanover, MA",
+      credit: "John Phelan, CC BY 4.0, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Stetson_House_north_side,_Hanover_MA.jpg",
+      position: "62% 45%",
+    },
+    facts: [
+      {
+        // https://www.hanover-ma.gov/building-and-inspectional-services
+        title: "Hanover has its own Electrical Inspector",
+        body: "Building and Inspectional Services issues the town's building, electrical and plumbing permits, and the Electrical Inspector is part of that office. Micah pulls the electrical permit and coordinates the inspection for you.",
+        link: {
+          href: "https://www.hanover-ma.gov/building-and-inspectional-services",
+          label: "Hanover Building and Inspectional Services",
+        },
+      },
+      {
+        // https://www.hanover-ma.gov/home/news/opengov-viewpoint-online-permitting-system-now-online (2021)
+        title: "Permitting moved online in 2021",
+        body: "That year the town announced its OpenGov system, with permits issued digitally. If you are looking for the paperwork from a recent project at your house, ask the department whether it is in there.",
+      },
+      {
+        // Hanover Housing Production Plan, 2021 revision:
+        // https://www.hanover-ma.gov/sites/g/files/vyhlif12081/f/uploads/hanover_housing_production_plan_2021_revised_9-6-21.pdf
+        title: "About two in three homes predate 1980",
+        body: "Hanover's 2021 housing plan puts about two-thirds of the town's housing units before 1980, and notes that older homes may need deferred maintenance. The electrical panel belongs on that list. Check its age along with the roof and the furnace.",
+      },
+      {
+        // https://en.wikipedia.org/wiki/Hanover,_Massachusetts
+        title: "Four Corners to Assinippi",
+        body: "North, South, West and Center Hanover are the other village names, and Assinippi is shared with Norwell. If you live near that line, check which town your address is in, because that is the town that issues the permit.",
+      },
+    ],
+    faqs: [
+      {
+        // https://www.hanover-ma.gov/building-and-inspectional-services
+        q: "Which Hanover office issues electrical permits?",
+        a: "Building and Inspectional Services. You don't have to deal with it yourself when you hire us, because pulling the permit is part of the job.",
+      },
+    ],
+  },
+  {
+    slug: "norwell",
+    photo: {
+      src: "/photos/towns/norwell.webp",
+      alt: "Main Street in Norwell, MA",
+      credit: "John Phelan, CC BY-SA 4.0, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Main_Street,_Norwell_MA.jpg",
+      position: "78% 50%",
+    },
+    // The department is changing its online permit system in January 2027, so no system is named here.
+    facts: [
+      {
+        // https://townofnorwell.net/departments/building/permitting_fees.php
+        title: "Low-voltage work counts too",
+        body: "Norwell asks for a wiring permit on any work that involves wiring, and it names alarm systems and site lighting as examples. A copy of the license and a certificate of liability insurance go in with the application.",
+        link: { href: "https://townofnorwell.net/departments/building/permitting_fees.php", label: "Norwell permitting information" },
+      },
+      {
+        // https://townofnorwell.net/departments/building/permitting_fees.php
+        title: "Allow time for the review",
+        body: "The Building Department says it can take up to 7 working days to review an application before it issues the permit. Count those days before you promise anyone a start date.",
+      },
+      {
+        // https://townofnorwell.net/departments/building/inspections_occupancy.php
+        title: "Rough and final are both mandatory",
+        body: "The town wants inspection requests at least 24 to 48 hours ahead, made by the contractor or whoever did the permitted work. Electrical visits are typically Monday to Friday, between 9am and noon.",
+        link: { href: "https://townofnorwell.net/departments/building/inspections_occupancy.php", label: "Norwell inspections" },
+      },
+      {
+        // https://townofnorwell.net/departments/building/inspections_occupancy.php
+        title: "No permit on site, no inspection",
+        body: "Norwell's inspector will not do the inspection if the permit isn't at the property. Keep it somewhere everyone working on the house can find, and don't let it leave in somebody's truck.",
+      },
+    ],
+    faqs: [
+      {
+        // https://townofnorwell.net/departments/building/permitting_fees.php
+        q: "Do outdoor lights need a permit in Norwell?",
+        a: "The town's wiring permit covers low-voltage work and lists site lighting as an example. Micah pulls the permit for the lighting he installs.",
+      },
+    ],
+  },
+  {
+    slug: "marshfield",
+    photo: {
+      src: "/photos/towns/marshfield.webp",
+      alt: "Aerial view of Ocean Bluff in Marshfield, MA",
+      credit: "GoBlue9, CC BY-SA 4.0, via Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Ocean_Bluff_Aerial_in_Marshfield,_MA.jpg",
+      position: "15% 45%",
+    },
+    facts: [
+      {
+        // https://www.marshfield-ma.gov/departments/town_hall/building/faqs.php
+        // https://www.marshfield-ma.gov/departments/town_hall/building/flood_zone/index.php
+        title: "Is the house in the floodplain district?",
+        body: "Marshfield requires a permit for all proposed construction or other development in its Floodplain Overlay District, and says its floodplain bylaw sets higher standards. Before you replace a panel there, ask the Building Department how high the equipment must sit.",
+        link: {
+          href: "https://www.marshfield-ma.gov/departments/town_hall/building/flood_zone/index.php",
+          label: "Marshfield flood zone information",
+        },
+      },
+      {
+        // https://www.marshfield-ma.gov/departments/town_hall/building/faqs.php
+        title: "Who can apply for the permit",
+        body: "The town wants a currently licensed and currently insured electrician to apply. A homeowner may do the work, but only under that person's supervision and permit. Micah is licensed and insured, and he applies for the jobs he does.",
+        link: { href: "https://www.marshfield-ma.gov/departments/town_hall/building/faqs.php", label: "Marshfield Building Department FAQs" },
+      },
+      {
+        // https://www.marshfield-ma.gov/departments/town_hall/building/apply_for_permits.php
+        title: "Filed online, collected in person",
+        body: "Marshfield takes electrical permit applications through an online account. Once the permit is paid for, it still has to be picked up in person, because it can't be printed at home.",
+        link: {
+          href: "https://www.marshfield-ma.gov/departments/town_hall/building/apply_for_permits.php",
+          label: "Marshfield permit applications",
+        },
+      },
+      {
+        // MHC Reconnaissance Survey, Marshfield, 1981:
+        // https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/mrs.pdf
+        title: "Beach cottages from the 1920s",
+        body: "A 1981 state survey found 1920s cottages and bungalows still standing at Brant Rock, with more along Ocean Avenue and Plain Street. If you own one, find out how much of the wiring has been replaced since, and where the old part stops.",
+      },
+    ],
+    faqs: [
+      {
+        // https://www.marshfield-ma.gov/departments/town_hall/building/faqs.php
+        q: "Do I need a permit for work in Marshfield's flood zone?",
+        a: "The town requires one for all proposed construction or other development in the Floodplain Overlay District. Its Building Department can tell you whether your address is in it.",
+      },
+    ],
+  },
 ];

@@ -60,6 +60,11 @@ Each major service has a dedicated landing page with detailed information, FAQs,
 - Berkley: https://www.poweredbymicah.com/berkley
 - Dighton: https://www.poweredbymicah.com/dighton
 - Lakeville: https://www.poweredbymicah.com/lakeville
+- Kingston: https://www.poweredbymicah.com/kingston
+- Pembroke: https://www.poweredbymicah.com/pembroke
+- Hanover: https://www.poweredbymicah.com/hanover
+- Norwell: https://www.poweredbymicah.com/norwell
+- Marshfield: https://www.poweredbymicah.com/marshfield
 
 ## Identity and Credentials
 - Licensed by the Commonwealth of Massachusetts
