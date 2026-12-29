@@ -581,6 +581,181 @@ export const towns: Town[] = [
     metaDescription:
       "Licensed electrician for Lakeville, MA. Enphase battery backup, service and panel upgrades, outdoor lighting, EV chargers and repairs. Call (508) 622-5919.",
   },
+  {
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
+    slug: "kingston",
+    townName: "Kingston",
+    townFull: "Kingston, MA",
+    heroTitle: "Licensed Electrician in",
+    heroTitleHighlight: "Kingston, MA.",
+    heroSub:
+      "Big plans for the house? Remodel wiring, better lighting and repairs in Kingston, done by the owner of the company.",
+    heroPhoto: "/photos/work-panel-install-03.jpg",
+    bodyParagraphs: [
+      "In a compact house, every outlet counts. One bathroom circuit ends up feeding a hair dryer, a space heater and the hallway, and the kitchen counter has a power strip where a second receptacle should be.",
+      "A remodel is the chance to sort that out. Stand in the room and list what you plug in, where you plug it in, and which switch you always reach for in the wrong place. That list is more useful to an electrician than a floor plan with nothing marked on it.",
+      "Lighting deserves the same thought. A low ceiling can make a hanging fixture awkward, so ask about recessed or wall lights before you buy anything. Micah Gentile wires all of it, and he also finds and fixes the dead outlets and tripping breakers that a remodel tends to uncover.",
+    ],
+    housingNotes:
+      "You can have a free estimate without committing to anything. A Massachusetts license and full general liability insurance stand behind every job.",
+    faqs: [
+      {
+        q: "Can you rewire just one room in Kingston?",
+        a: "Yes. A kitchen or bath on its own is a normal project. Mention any other rooms that share its breakers, since those may need a look at the same time.",
+      },
+      {
+        q: "Should I buy the light fixtures before I call?",
+        a: "Wait if you can. Send a picture of the ceiling and the fixture you like to (508) 622-5919 first, so you find out whether it suits the spot.",
+      },
+      {
+        q: "Do you work out at Rocky Nook?",
+        a: "Yes, and around Kingston Center and Silver Lake as well. If parking is tight on your street, tell us when you book.",
+      },
+    ],
+    metaTitle: "Electrician in Kingston, MA | Powered Up LLC | Remodels & Lighting",
+    metaDescription:
+      "Owner-operated, licensed electrician for Kingston, MA. Kitchen and bath wiring, lighting, repairs and panel upgrades, with the permit pulled. Call (508) 622-5919.",
+  },
+  {
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
+    slug: "pembroke",
+    townName: "Pembroke",
+    townFull: "Pembroke, MA",
+    heroTitle: "Licensed Electrician in",
+    heroTitleHighlight: "Pembroke, MA.",
+    heroSub:
+      "Heat pumps, car chargers and the service to run them. Powered Up upgrades electrical panels in Pembroke, with one licensed electrician on the job from start to finish.",
+    heroPhoto: "/photos/work-service-upgrade-white.jpg",
+    bodyParagraphs: [
+      "Switching from oil to a heat pump, or from gas to electric driving, moves a lot of energy use onto one box in the basement. In Pembroke, start with that box before you sign for the equipment.",
+      "Look at the number on the main breaker. If it says 100, you may be able to add one large load, or you may not. The answer comes from adding up what the house already draws, which is part of working out a quote.",
+      "Moving to 200A or 400A service can involve the meter and the cable from the street as well as the panel. Ask what the whole job covers, how long the power will be off, and what you should unplug beforehand.",
+    ],
+    housingNotes:
+      "Micah answers the phone himself, Monday to Saturday between 7am and 7pm, and most quotes come back within a day.",
+    faqs: [
+      {
+        q: "Should the panel or the heat pump come first?",
+        a: "Get the panel checked first. Your heating contractor can give you the electrical requirements for the unit. Forward those to Micah and he can quote the circuit and any upgrade together.",
+      },
+      {
+        q: "What does 200A service mean?",
+        a: "It is the most current your electrical service is built to carry at once. Many older houses have 100A. A bigger number gives you room for large equipment, not lower bills.",
+      },
+      {
+        q: "Do you cover Bryantville and North Pembroke?",
+        a: "Yes, along with East Pembroke and the streets around the ponds.",
+      },
+    ],
+    metaTitle: "Electrician in Pembroke, MA | Powered Up LLC | 200A Service Upgrades",
+    metaDescription:
+      "Licensed electrician in Pembroke, MA for 200A and 400A service upgrades, EV chargers, heat pump circuits and wiring repair. Free estimates. Call (508) 622-5919.",
+  },
+  {
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
+    slug: "hanover",
+    townName: "Hanover",
+    townFull: "Hanover, MA",
+    heroTitle: "Licensed Electrician in",
+    heroTitleHighlight: "Hanover, MA.",
+    heroSub:
+      "Federal Pacific, Zinsco and tired old panels replaced in Hanover. Aluminum wiring and nagging electrical faults, too.",
+    heroPhoto: "/photos/work-panel-install-02.jpg",
+    bodyParagraphs: [
+      "Some panels are worth replacing because of the name on the door. Federal Pacific, often marked Stab-Lok, and Zinsco are the two to look for. If you see either in your Hanover house, take a picture of the label and get a quote on a new one.",
+      "Aluminum branch wiring is the other thing to check, mostly in houses from the late 1960s and early 1970s. The printing on the cable jacket, where you can see it in a basement or attic, may say AL or ALUMINUM. Leave the outlets closed and let an electrician confirm it.",
+      "Selling or insuring the house? Those same items tend to turn up in the paperwork. Pass along the exact wording from the report, because it tells Micah which part of the system someone was worried about.",
+    ],
+    housingNotes:
+      "Powered Up is a Black-owned small business, licensed and insured in Massachusetts. The person giving you the price is the person opening the panel.",
+    faqs: [
+      {
+        q: "How do I tell what brand my panel is?",
+        a: "Open the outer door only and read the label or the lettering on the breakers. Never take off the metal cover behind it. If the label is gone, a clear photo is a good place to start.",
+      },
+      {
+        q: "Does aluminum wiring have to be torn out?",
+        a: "Not necessarily. Repairing the connections is sometimes an option, and replacing the circuits is another. Which one fits depends on its condition and on what your insurer will accept.",
+      },
+      {
+        q: "Can you look at an inspection report before I buy in Hanover?",
+        a: "Yes. Email the electrical pages to micah.gentile@poweredbymicah.com with your closing date, and say which repairs you want priced.",
+      },
+    ],
+    metaTitle: "Electrician in Hanover, MA | Powered Up LLC | Panel Replacement",
+    metaDescription:
+      "Licensed electrician in Hanover, MA. Federal Pacific and Zinsco panel replacement, aluminum wiring, troubleshooting and EV chargers. Call (508) 622-5919.",
+  },
+  {
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
+    slug: "norwell",
+    townName: "Norwell",
+    townFull: "Norwell, MA",
+    heroTitle: "Licensed Electrician in",
+    heroTitleHighlight: "Norwell, MA.",
+    heroSub:
+      "Additions, new homes and the lights outside them. Powered Up wires Norwell projects from the first rough-in to the final inspection.",
+    heroPhoto: "/photos/work-400a-install.jpg",
+    bodyParagraphs: [
+      "Construction runs on sequence. In Norwell the wiring has to be seen by an inspector while the walls are open, and again when the job is done, so the electrician belongs on the calendar next to the framer and the plasterer.",
+      "If you are the one running the project, share three dates with Micah: when framing ends, when insulation arrives and when you hope to move in. He can plan the rough-in between the first two.",
+      "Outside, decide early whether you want lights along a walk, a post lamp or power at a detached garage. Cable that has to cross the yard is much easier to bury before the lawn and the paving go down.",
+    ],
+    housingNotes:
+      "No subcontractors: one licensed electrician does the wiring, and full general liability insurance covers every job.",
+    faqs: [
+      {
+        q: "Can you work alongside my builder in Norwell?",
+        a: "Yes. Put us in touch and send the drawings. Micah quotes the electrical portion, does the wiring himself and coordinates its inspections.",
+      },
+      {
+        q: "What gets decided at rough-in?",
+        a: "Where every box, cable and switch leg goes. Walk the framed rooms with your furniture in mind before that day, because changes after the drywall cost more.",
+      },
+      {
+        q: "Do you run power to a detached garage?",
+        a: "Yes. Say what will be in there, whether that is a door opener and lights or a workshop and a car charger. The two need very different feeds.",
+      },
+    ],
+    metaTitle: "Electrician in Norwell, MA | Powered Up LLC | Additions & New Homes",
+    metaDescription:
+      "Licensed, insured electrician for Norwell, MA. Additions, new construction wiring, outdoor lighting and panel upgrades, inspections coordinated. Call (508) 622-5919.",
+  },
+  {
+    // Local facts and their sources: lib/townDetails.ts. heroPhoto is the share image only.
+    slug: "marshfield",
+    townName: "Marshfield",
+    townFull: "Marshfield, MA",
+    heroTitle: "Licensed Electrician in",
+    heroTitleHighlight: "Marshfield, MA.",
+    heroSub:
+      "Electrical work for a town on the ocean. Battery backup, service replacement and rewiring in Marshfield, from the beach streets to the hills.",
+    heroPhoto: "/photos/work-solar-enphase.jpg",
+    bodyParagraphs: [
+      "Salt air and electrical equipment do not get along. If your Marshfield house is near the beach, look over the meter socket, the outdoor outlets and any exterior lights once a year. Rust streaks, a cover that no longer closes or green crust on metal parts are all worth a photo and a call.",
+      "Height matters as well. A panel, an outlet or a battery on a low basement wall is in a poor spot if water ever gets in. When equipment is due for replacement anyway, ask whether it can go somewhere higher.",
+      "For outages, Micah installs Enphase battery backup. It has no fuel to store and no engine to start. How long it lasts depends on what you ask it to carry, so begin with the few circuits you would truly miss.",
+    ],
+    housingNotes:
+      "Estimates are free. Call or text (508) 622-5919, Monday through Saturday, and you get Micah, the licensed owner.",
+    faqs: [
+      {
+        q: "Water got near my panel. What should I do?",
+        a: "Don't touch it, and don't step into water or onto a wet floor to reach it. If you see sparks or smoke, get out and call 911. Otherwise, ask the electric company to shut off power to the house, then call an electrician before anything is switched back on.",
+      },
+      {
+        q: "Where can a home battery be installed?",
+        a: "It depends on the space, the clearances the maker asks for and the flood risk at your address. Text a few photos of the basement, the garage and the outside wall near the meter to get the conversation going.",
+      },
+      {
+        q: "Do you work in Brant Rock, Ocean Bluff and Green Harbor?",
+        a: "Yes, plus Rexhame, Fieldston, Marshfield Hills and the rest of town. If the house is seasonal, let us know when someone can open it up.",
+      },
+    ],
+    metaTitle: "Electrician in Marshfield, MA | Powered Up LLC | Coastal Homes",
+    metaDescription:
+      "Licensed electrician for Marshfield, MA. Enphase battery backup, service and panel replacement, rewiring and outdoor electrical repairs. Call (508) 622-5919.",
+  },
 ];
 
 /** Menu order: Taunton (home town) first, then A to Z. */
