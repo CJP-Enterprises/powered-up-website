@@ -1,0 +1,427 @@
+{
+  "stock-ev4": {
+    "base": "/images/blog/stock-ev4",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Blue electric car charging in a driveway beside a garage",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/27355835/"
+    }
+  },
+  "stock-kreno5": {
+    "base": "/images/blog/stock-kreno5",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Room in the middle of a remodel with ladders and open walls",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/3990359/"
+    }
+  },
+  "stock-bath5": {
+    "base": "/images/blog/stock-bath5",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Modern bathroom with a double vanity and round mirrors",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/35868664/"
+    }
+  },
+  "stock-ev3": {
+    "base": "/images/blog/stock-ev3",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Wood-fronted home car charger mounted on a brick garage wall",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/27355837/"
+    }
+  },
+  "stock-ev0": {
+    "base": "/images/blog/stock-ev0",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Hand plugging in a wood-fronted home car charger beside a garage door",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/27355833/"
+    }
+  },
+  "stock-ev2": {
+    "base": "/images/blog/stock-ev2",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Wall-mounted electric car charger on a brick wall",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/5391509/"
+    }
+  },
+  "stock-kitchen1": {
+    "base": "/images/blog/stock-kitchen1",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "White kitchen with a blue tile backsplash and an island sink",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/39404261/"
+    }
+  },
+  "stock-snowhouse7": {
+    "base": "/images/blog/stock-snowhouse7",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Red house with lit windows on a snowy evening",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/10636452/"
+    }
+  },
+  "stock-recess2": {
+    "base": "/images/blog/stock-recess2",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Living room with a gray sofa, a fireplace and ceiling lights",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/19227234/"
+    }
+  },
+  "stock-kitchen3": {
+    "base": "/images/blog/stock-kitchen3",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "White kitchen cabinets around a sink window",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/39894637/"
+    }
+  },
+  "stock-houselit6": {
+    "base": "/images/blog/stock-houselit6",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Garden and wall lights on a house at dusk",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/31737859/"
+    }
+  },
+  "stock-evs0": {
+    "base": "/images/blog/stock-evs0",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Charging plug in an electric car on a snowy day",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/10800215/"
+    }
+  },
+  "stock-framing5": {
+    "base": "/images/blog/stock-framing5",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Framed house with a dumpster on the building site",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/39151698/"
+    }
+  },
+  "stock-recess0": {
+    "base": "/images/blog/stock-recess0",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Empty living room with wood floors, a fireplace and ceiling lights",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/39383481/"
+    }
+  },
+  "stock-snowhouse0": {
+    "base": "/images/blog/stock-snowhouse0",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "House with lit windows under snow at night",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/40608520/"
+    }
+  },
+  "stock-gen2": {
+    "base": "/images/blog/stock-gen2",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Two people starting a red portable generator outdoors",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/18816918/"
+    }
+  },
+  "stock-lightning0": {
+    "base": "/images/blog/stock-lightning0",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Lightning over a neighborhood at night",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/5677732/"
+    }
+  },
+  "stock-thermo0": {
+    "base": "/images/blog/stock-thermo0",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Hand adjusting a wall thermostat",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/36818203/"
+    }
+  },
+  "stock-undercab2": {
+    "base": "/images/blog/stock-undercab2",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Kitchen counter lit by a warm strip light under dark cabinets",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/11262210/"
+    }
+  },
+  "stock-recess6": {
+    "base": "/images/blog/stock-recess6",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Living and dining area under rows of recessed ceiling lights",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/36511387/"
+    }
+  },
+  "stock-gen4": {
+    "base": "/images/blog/stock-gen4",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Close view of the outlets on a portable power station",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/37489594/"
+    }
+  },
+  "stock-evs6": {
+    "base": "/images/blog/stock-evs6",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Red electric car parked outdoors on a cold, overcast day",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/35336611/"
+    }
+  },
+  "stock-garage4": {
+    "base": "/images/blog/stock-garage4",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Home garage workshop with tools on the wall and a workbench",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/12508016/"
+    }
+  },
+  "stock-kreno0": {
+    "base": "/images/blog/stock-kreno0",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Kitchen remodel in progress with new cabinets in and the lights on",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/15124970/"
+    }
+  },
+  "stock-framing0": {
+    "base": "/images/blog/stock-framing0",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "New two-story house being framed against a blue sky",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/40711696/"
+    }
+  }
+}
