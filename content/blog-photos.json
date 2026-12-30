@@ -423,5 +423,39 @@
       "license": "Pexels License",
       "source": "https://www.pexels.com/photo/17240700/"
     }
+  },
+  "stock-outlet1": {
+    "base": "/images/blog/stock-outlet1",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Row of new white electrical outlets ready to install",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/978743/"
+    }
+  },
+  "stock-outlet2": {
+    "base": "/images/blog/stock-outlet2",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Double electrical outlet and conduit on an old brick wall",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/14705219/"
+    }
   }
 }
