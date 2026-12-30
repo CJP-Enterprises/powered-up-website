@@ -246,29 +246,12 @@
     "w": 1280,
     "h": 853,
     "ext": "webp",
-    "alt": "House with lit windows under snow at night",
+    "alt": "Wooden house in the snow under a street light at night",
     "stock": true,
     "credit": {
       "author": "Pexels",
       "license": "Pexels License",
       "source": "https://www.pexels.com/photo/40608520/"
-    }
-  },
-  "stock-gen2": {
-    "base": "/images/blog/stock-gen2",
-    "widths": [
-      640,
-      1280
-    ],
-    "w": 1280,
-    "h": 853,
-    "ext": "webp",
-    "alt": "Two people starting a red portable generator outdoors",
-    "stock": true,
-    "credit": {
-      "author": "Pexels",
-      "license": "Pexels License",
-      "source": "https://www.pexels.com/photo/18816918/"
     }
   },
   "stock-lightning0": {
@@ -314,7 +297,7 @@
     "w": 1280,
     "h": 853,
     "ext": "webp",
-    "alt": "Kitchen counter lit by a warm strip light under dark cabinets",
+    "alt": "Kitchen counter lit by a strip light under the wall cabinets",
     "stock": true,
     "credit": {
       "author": "Pexels",
@@ -339,23 +322,6 @@
       "source": "https://www.pexels.com/photo/36511387/"
     }
   },
-  "stock-gen4": {
-    "base": "/images/blog/stock-gen4",
-    "widths": [
-      640,
-      1280
-    ],
-    "w": 1280,
-    "h": 853,
-    "ext": "webp",
-    "alt": "Close view of the outlets on a portable power station",
-    "stock": true,
-    "credit": {
-      "author": "Pexels",
-      "license": "Pexels License",
-      "source": "https://www.pexels.com/photo/37489594/"
-    }
-  },
   "stock-evs6": {
     "base": "/images/blog/stock-evs6",
     "widths": [
@@ -371,23 +337,6 @@
       "author": "Pexels",
       "license": "Pexels License",
       "source": "https://www.pexels.com/photo/35336611/"
-    }
-  },
-  "stock-garage4": {
-    "base": "/images/blog/stock-garage4",
-    "widths": [
-      640,
-      1280
-    ],
-    "w": 1280,
-    "h": 853,
-    "ext": "webp",
-    "alt": "Home garage workshop with tools on the wall and a workbench",
-    "stock": true,
-    "credit": {
-      "author": "Pexels",
-      "license": "Pexels License",
-      "source": "https://www.pexels.com/photo/12508016/"
     }
   },
   "stock-kreno0": {
@@ -422,6 +371,57 @@
       "author": "Pexels",
       "license": "Pexels License",
       "source": "https://www.pexels.com/photo/40711696/"
+    }
+  },
+  "stock-gen5": {
+    "base": "/images/blog/stock-gen5",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "Large orange generator enclosure beside a building",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/5693845/"
+    }
+  },
+  "stock-kitchen2": {
+    "base": "/images/blog/stock-kitchen2",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "White kitchen with an island and stools",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/36777549/"
+    }
+  },
+  "stock-epoxy6": {
+    "base": "/images/blog/stock-epoxy6",
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 853,
+    "ext": "webp",
+    "alt": "House with a wide driveway and a three-car garage",
+    "stock": true,
+    "credit": {
+      "author": "Pexels",
+      "license": "Pexels License",
+      "source": "https://www.pexels.com/photo/17240700/"
     }
   }
 }
