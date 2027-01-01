@@ -1,5 +1,5 @@
 /* ============================================================
-   CJP lead guard — layered spam filtering for client lead forms.  v1.10.0
+   CJP lead guard — layered spam filtering for client lead forms.  v1.12.0
 
    SOURCE OF TRUTH: ~/.claude/skills/new-client-build/assets/lead-guard/
    Copied verbatim into each client repo as lib/leadGuard.ts.
@@ -44,7 +44,7 @@
 
 import { messageIsEmpty, messageIsTooShort, messageWords } from "./messageRules";
 
-export const LEAD_GUARD_VERSION = "1.11.0";
+export const LEAD_GUARD_VERSION = "1.12.0";
 
 /* ------------------------------------------------------------------
    BANNED-PHRASE LIST  —  edit upstream, then re-copy to every client.
@@ -324,9 +324,10 @@ export type SpamReason =
 
 // True if the form was submitted implausibly fast. `renderedAt` is the
 // client's Date.now() when the form mounted. FAILS OPEN: a missing value or a
-// negative elapsed time (clock skew) is never flagged, so a real user cannot
-// be blocked by this check and a form that has not been wired up yet simply
-// skips the layer instead of rejecting everyone.
+// negative elapsed time (clock skew) is never flagged, so a form that
+// has not been wired up yet skips the layer instead of rejecting everyone. A
+// browser that fills the whole form in one tap can still trip it, which is why
+// a timing rejection is copied to the quarantine mailbox.
 function isTooFast(renderedAt: unknown, minSeconds: number): boolean {
   const at = Number(renderedAt);
   if (!Number.isFinite(at) || at <= 0) return false;
@@ -400,67 +401,77 @@ function tokenIsKeyboardRun(token: string): boolean {
 
 /* ---- Layer 3: gibberish names -------------------------------------- */
 
-// Conservative keyboard-mash / fake-name detection for ONE name token.
-// Deliberately lenient so real unusual names pass — accented and non-Latin
-// names skip the letter-pattern heuristics entirely.
-function tokenIsGibberishName(token: string): boolean {
-  const t = token.trim();
-  if (!t) return false; // emptiness is handled by required-field validation
+// REWRITTEN IN v1.12.0. Until then any symbol or digit condemned a name, so
+// "Mike & Sue Costa", "Costa, Mike", "Pat O’Brien" and "3D Builders" were all
+// dropped, and the consonant and keyboard rules dropped Armstrong, Lindstrom,
+// Rothschild and Wertz. The customer saw a success screen every time.
+//
+// THE RULE NOW: punctuation and digits never condemn a name by themselves. They
+// only split it into words, and only keyboard mash, a link, an email address,
+// or something far too long to be a name is rejected.
 
-  // Sane length ceiling — real name parts do not run this long.
-  if (t.length > 30) return true;
+const MAX_NAME_CHARS = 100;
+const MAX_NAME_WORDS = 12;
+const MAX_NAME_WORD_CHARS = 30;
 
-  // Digits never belong in a name.
-  if (/\d/.test(t)) return true;
+// A link or an email address typed as the name.
+const NAME_LINK_RE = /https?:|www\.|\.[a-z]{2,}\/|[^\s@]+@[^\s@]+\.[a-z]{2,}/i;
 
-  // Only letters (incl. accented), hyphens, apostrophes and periods.
-  // Anything else (@, /, #, _, etc.) is a red flag.
-  if (/[^\p{L}'.\-]/u.test(t)) return true;
+// Letter groups that are one sound in real surnames. Each counts as a single
+// consonant, so "Armstrong" and "Goldschmidt" stay under the limit while
+// "xkjdfhg" does not.
+const CONSONANT_GROUPS = /tsch|sch|str|ght|spr|tch|th|ch|sh|ck|kn|ph|ng|dt|tz|mc/gi;
 
-  // The vowel / consonant-run heuristics only make sense for plain ASCII
-  // letters. If the name uses accented or non-Latin letters, trust it.
-  const lettersOnly = t.replace(/[^A-Za-z]/g, "");
-  if (!lettersOnly) return false;
-  if (!/^[A-Za-z]+$/.test(lettersOnly)) return false; // non-ASCII letters present
+// Real surnames that happen to sit on a keyboard row. Exact words only, so
+// "qwerty", "wertyu" and "trewq" still trip.
+const ROW_SURNAME_RE = /^(?:e?werts?|wertz|werth|trew)$/i;
 
-  // No vowel at all (y counts) in a 4+ letter token → mash (e.g. "hjkl").
-  if (lettersOnly.length >= 4 && !/[aeiouy]/i.test(lettersOnly)) return true;
+// Conservative keyboard-mash detection for ONE word of a name. Deliberately
+// lenient: a wrong "no" here costs somebody a job.
+function wordIsMash(word: string): boolean {
+  if (word.length > MAX_NAME_WORD_CHARS) return true;
 
-  // 5+ consonants in a row (y treated as a vowel that breaks the run) → mash.
-  if (/[bcdfghjklmnpqrstvwxz]{5,}/i.test(lettersOnly)) return true;
+  // The letter-pattern heuristics only make sense for plain ASCII letters.
+  // Accented and non-Latin names are trusted.
+  if (!/^[A-Za-z]+$/.test(word)) return false;
 
-  // A straight run along a keyboard row. ADDED IN v1.2.0, because without it
-  // "qwerty" was a valid name: it has vowels and no long consonant run, so
-  // every other heuristic here waved it through.
-  //
-  // THE TRADE-OFF, stated so nobody has to rediscover it. At four characters a
-  // token can be entirely covered, and a handful of the 4-letter row runs are
-  // real if rare surnames — "Trew" is the one worth knowing about. It is judged
-  // worth it: "asdf" and "qwer" in a name field are overwhelmingly spam, and a
-  // gibberish-name rejection is one of the QUARANTINED_REASONS below, so a
-  // mis-caught real person is mailed to the quarantine mailbox rather than
-  // lost. A false negative here has no such safety net.
-  if (tokenIsKeyboardRun(lettersOnly)) return true;
+  // 5+ consonant sounds in a row (y treated as a vowel that breaks the run), in
+  // a word of 6+ letters. Shorter ones are abbreviations and initials: "Bldrs",
+  // "Chrls", "CMTRX".
+  if (word.length >= 6 && /[bcdfghjklmnpqrstvwxz]{5,}/i.test(word.replace(CONSONANT_GROUPS, "s"))) return true;
 
-  return false;
+  // A straight run along a keyboard row ("asdf", "qwerty").
+  return tokenIsKeyboardRun(word) && !ROW_SURNAME_RE.test(word);
 }
 
-// Judge a name ONE TOKEN AT A TIME. This matters: many client forms use a
+// Judge a name ONE WORD AT A TIME. This matters: many client forms use a
 // single "name" field, and running the consonant-run heuristic across the
-// whole string would splice unrelated letters together over the space and
-// flag real people — "John Schmidt" collapses to "hnSchm", six consonants,
-// and would be rejected. Splitting first makes that impossible.
+// whole string would splice unrelated letters together and flag real people:
+// "John Schmidt" collapses to "hnSchm". Hyphens, slashes, commas and "&" split
+// words too; an apostrophe of any kind does not ("O’Brien" is one word).
 export function looksLikeGibberishName(name: string): boolean {
-  const tokens = name.trim().split(/\s+/).filter(Boolean);
-  if (!tokens.length) return false;
-  if (tokens.length > 6) return true; // a name, not a sentence
-  return tokens.some(tokenIsGibberishName);
+  const n = name.trim();
+  if (!n) return false; // emptiness is handled by required-field validation
+  if (n.length > MAX_NAME_CHARS || NAME_LINK_RE.test(n)) return true;
+  if (!/\p{L}/u.test(n)) return true; // "123456", "!!!!"
+  const words = n
+    .replace(/['’‘`´ʼ]/g, "")
+    .split(/[^\p{L}\p{M}]+/u)
+    .filter(Boolean);
+  if (words.length > MAX_NAME_WORDS || words.some(wordIsMash)) return true;
+  // Not one vowel in the whole name, and a word of 4+ letters in it → mash
+  // ("sdfg", "sdfsdf sdf"). One such word beside a normal one is a person or an
+  // abbreviation ("Anna Smrz", "Property Mgmt"); all caps are initials ("HVAC").
+  return (
+    words.every((w) => /^[A-Za-z]+$/.test(w) && !/[aeiouy]/i.test(w)) &&
+    words.some((w) => w.length >= 4 && w !== w.toUpperCase())
+  );
 }
 
 /* ---- Layer 6: nonsense messages ------------------------------------ */
 
-// Does ONE word token look like keyboard mash? Deliberately narrower than the
-// name version above. Digits, punctuation and long tokens are all normal in a
+// Does ONE word token look like keyboard mash? Like the name
+// check above, but a word with a digit or symbol is skipped whole. Digits, punctuation and long tokens are all normal in a
 // project description ("200A", "NEMA 14-50"), so this judges nothing but
 // purely alphabetic ASCII tokens. Accented and non-Latin words are trusted.
 //
@@ -576,6 +587,10 @@ export function isPreviewSendBlocked(config: GuardConfig = {}): boolean {
   return env.LEAD_GUARD_ALLOW_PREVIEW_SENDS !== "true";
 }
 
+// Words a person called Seo does not have in their name.
+const SEO_SELLER_RE =
+  /\b(?:agency|agencies|best|cheap|company|consult\w*|digital|expert\w*|firm|free|google|group|guru|inc|llc|local|ltd|manager|marketing|media|online|pro|pros|rank\w*|service\w*|solution\w*|specialist\w*|team|top|web\w*)\b/i;
+
 /**
  * Judge a submission. Returns the reason it is spam, or null when it is clean.
  * Pure and synchronous — safe to unit test and safe to call before any I/O.
@@ -616,7 +631,11 @@ export function inspectLead(
   if (message && looksLikeNonsense(message)) return "nonsense";
 
   // 7. BANNED CONTENT — across every field the submitter controls.
-  if (hasBannedContent([name, email, message, ...extras])) return "banned-phrase";
+  // Seo is a Korean surname ("Min Seo", min.seo@...), so in the name and email it
+  // counts only when the name also reads like a seller ("SEO Expert", "Best Seo").
+  const isSeoSurname = /\b[Ss]eo\b/.test(name) && /\p{L}/u.test(name.replace(/\bseo\b/gi, "")) && !SEO_SELLER_RE.test(name);
+  const who = [name, email].map((v) => (isSeoSurname ? v.replace(/\bseo\b/gi, "") : v));
+  if (hasBannedContent([...who, message, ...extras])) return "banned-phrase";
 
   return null;
 }
@@ -628,8 +647,10 @@ export function inspectLead(
 // autofill a hidden field (2026-12-02, a real order was dropped because the
 // field was named "company"), so a hit is not proof of a bot. Name the field
 // `ff_hp` with the label "Leave this blank", never company, website, address or
-// any other name autofill knows. Timing stays excluded: it already fails open.
+// any other name autofill knows. v1.12.0 adds timing: a browser that fills the
+// whole form in one tap can beat the clock.
 const QUARANTINED_REASONS = new Set<SpamReason>([
+  "timing",
   "honeypot",
   "gibberish-name",
   "empty-message",
