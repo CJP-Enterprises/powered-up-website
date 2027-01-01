@@ -1,5 +1,5 @@
 /* ============================================================
-   CJP lead guard — layered spam filtering for client lead forms.  v1.9.1
+   CJP lead guard — layered spam filtering for client lead forms.  v1.10.0
 
    SOURCE OF TRUTH: ~/.claude/skills/new-client-build/assets/lead-guard/
    Copied verbatim into each client repo as lib/leadGuard.ts.
@@ -44,7 +44,7 @@
 
 import { messageIsEmpty, messageIsTooShort, messageWords } from "./messageRules";
 
-export const LEAD_GUARD_VERSION = "1.9.1";
+export const LEAD_GUARD_VERSION = "1.11.0";
 
 /* ------------------------------------------------------------------
    BANNED-PHRASE LIST  —  edit upstream, then re-copy to every client.
@@ -81,7 +81,11 @@ const BANNED_PHRASES: string[] = [
   "boost traffic",
   "drive traffic",
   "we noticed your website",
-  "found your website",
+  // v1.10.0: the bare "found your website" also caught real customers ("found
+  // your website on Google, need a quote"), so only the pitch follow-on is listed.
+  "found your website and noticed",
+  "found your website and wanted to",
+  "found your website and thought",
   "visiting your website",
   "free consultation for your website",
   // --- Web / app dev outreach ---
@@ -115,7 +119,10 @@ const BANNED_PHRASES: string[] = [
   "click here",
   "make money",
   "make money online",
-  "work from home",
+  // v1.10.0: bare "work from home" caught customers giving their availability.
+  "work from home opportunity",
+  "work from home job",
+  "work from home jobs",
   "remove me from your list",
   "unsubscribe from this list",
   // --- Crypto / finance spam ---
@@ -228,6 +235,64 @@ const BANNED_PHRASES: string[] = [
   "built you a website",
   "family office is looking",
   "advertising inquiry",
+  // --- Vendor pitches that fill the form in properly (v1.10.0) ---
+  // One client counted 14 pitches in 22 form leads in December 2026. They come
+  // from people and browser agents that leave the honeypot empty and take their
+  // time, so only the wording gives them away. Each phrase was checked against
+  // 527 stored form leads across 31 workspaces and matched no customer request.
+  // Mass-mail footers:
+  "to unsubscribe from these emails",
+  "reply stop to opt out",
+  "please reply stop",
+  "won't contact you again",
+  "not contact you again",
+  "we won't reach out again",
+  "i won't reach out again",
+  "not hear from us again",
+  // Virtual-assistant agencies:
+  "additional support in your business",
+  "offload their day-to-day",
+  "offload their day to day",
+  "private message through your website",
+  "trained virtual assistant",
+  "offer virtual assistants",
+  // Merchant cash advance, tax and business-sale brokers:
+  "merchant cash advance",
+  "mca buyout",
+  "have an mca",
+  "save on taxes before",
+  "interested in selling your business",
+  "i am a business broker",
+  "i'm a business broker",
+  // Google ranking and review sellers:
+  "not showing up in the top",
+  "top 3 google",
+  "google business profile audit",
+  "boost your rating",
+  "remove negative reviews",
+  "removal of negative reviews",
+  // Software, AI and media pitches:
+  "what ai could build",
+  "ai labs building robots",
+  "per accepted hour",
+  "start your 7-day free trial",
+  "start a free trial",
+  "try it free for",
+  "try free for",
+  "unsold quotes",
+  "short video ads",
+  "voice messages into posted reviews",
+  "publicar una noticia",
+  // Drafting, steel, supplier and recruiter outreach:
+  "drafting capacity",
+  "pe stamping services",
+  "steel shop drawings",
+  "trade account setup",
+  "placing construction talent",
+  "with your logo and each person's name",
+  // Fake-project openers that lead to a malicious file:
+  "quote request attached",
+  "assessing prospective partners",
   // --- Pharma / classic spam ---
   "viagra",
   "cialis",
@@ -450,7 +515,8 @@ function countUrls(text: string): number {
 // pitch in the name field is common, and a message-only check waves it
 // through — which is exactly how the first version of this filter leaked.
 function hasBannedContent(fields: string[]): boolean {
-  const haystack = fields.filter(Boolean).join("\n");
+  // Curly apostrophes are folded so "won\u2019t" matches a phrase typed "won't".
+  const haystack = fields.filter(Boolean).join("\n").replace(/[\u2018\u2019]/g, "'");
   if (!haystack) return false;
   if (BANNED_REGEXES.some((re) => re.test(haystack))) return true;
   if (countUrls(haystack) >= 2) return true;
@@ -558,12 +624,13 @@ export function inspectLead(
 /* ---- Quarantine ----------------------------------------------------- */
 
 // Rejections that get mailed to the quarantine mailbox: the ones where a real
-// person could plausibly be caught. Honeypot and timing are excluded on
-// purpose. A human cannot fill a field they cannot see, and the timing check
-// already fails open, so a hit on either is a bot with no real false-positive
-// risk. Excluding them also stops a bot flood from burying the mailbox, which
-// is what would make the quarantine useless in practice.
+// person could plausibly be caught. v1.11.0 adds the honeypot: a browser can
+// autofill a hidden field (2026-12-02, a real order was dropped because the
+// field was named "company"), so a hit is not proof of a bot. Name the field
+// `ff_hp` with the label "Leave this blank", never company, website, address or
+// any other name autofill knows. Timing stays excluded: it already fails open.
 const QUARANTINED_REASONS = new Set<SpamReason>([
+  "honeypot",
   "gibberish-name",
   "empty-message",
   "too-short",
